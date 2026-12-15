@@ -2679,3 +2679,13 @@ body:not(.chosen) footer {
   font-weight: 550;
   color: var(--blue);
 }
+.seg-hero p.cta-note {
+  margin: 12px auto 0;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.seg-hero p.cta-note + .terms {
+  margin-top: 6px;
+}
