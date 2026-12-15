@@ -283,7 +283,6 @@ const SITE = {
     window.pikStreet?.(panel);
     stopStory = initStory(panel);
     delete html.dataset.saved;
-    bar();
     if (scroll) reveal(instant);
   }
   function reveal(instant) {
@@ -307,7 +306,6 @@ const SITE = {
     $('meta[name=description]').content = homeHead.desc;
     $('link[rel=canonical]').href = homeHead.canonical;
     store.set('');
-    bar();
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-aud]');
@@ -320,27 +318,6 @@ const SITE = {
     if (k) choose(k, { push: false, scroll: false, save: false });
     else if (HOME) reset();
   });
-  // Until a choice is made, a quiet bar offers the three versions once the cards have scrolled away.
-  const pickBar = $('.pick-bar'),
-    cards = $('.aud-cards');
-  let cardsAbove = false;
-  function bar() {
-    if (!pickBar) return;
-    pickBar.hidden = body.classList.contains('chosen') || !!html.dataset.saved || !cardsAbove;
-    body.classList.toggle('has-bar', !pickBar.hidden);
-  }
-  if (pickBar && cards)
-    addEventListener(
-      'scroll',
-      () => {
-        const above = cards.getBoundingClientRect().bottom < innerHeight * 0.3;
-        if (above !== cardsAbove) {
-          cardsAbove = above;
-          bar();
-        }
-      },
-      { passive: true },
-    );
   if (HOME) {
     const saved = store.get();
     const atHome = !AUDS.some((a) => location.href.startsWith(BASE + a + '/'));
@@ -355,7 +332,7 @@ const SITE = {
     }),
   );
 
-  // Before a choice the home page shows only the neutral strip; the test-line link opens the form.
+  // Before a choice the home page is only the choice; a #test link still opens the form.
   const test = $('#test');
   function openTest() {
     test.classList.add('open');

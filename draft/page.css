@@ -2378,3 +2378,41 @@ html[data-saved] .neutral {
     padding-bottom: 96px;
   }
 }
+/* v3.2 (Dean 16:46): the first screen is only the choice; nothing but the footer below until a pick */
+html.ready body:not(.chosen) .head-cta {
+  visibility: hidden;
+}
+.home-hero .sub {
+  margin: 16px auto 0;
+  max-width: 620px;
+}
+.aud-body {
+  padding-bottom: 26px;
+}
+.aud-card .aud-out {
+  font-size: 17px;
+}
+.aud-card > svg {
+  bottom: 24px;
+}
+body:not(.chosen) footer {
+  margin-top: 72px;
+}
+@media (min-width: 1021px) {
+  .home-hero {
+    min-height: calc(100vh - 80px);
+    min-height: calc(100svh - 80px);
+  }
+}
+@media (max-width: 760px) {
+  .home-hero .sub {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .aud-card .aud-out {
+    font-size: 15px;
+  }
+  body:not(.chosen) footer {
+    margin-top: 40px;
+  }
+}

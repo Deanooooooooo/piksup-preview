@@ -471,7 +471,8 @@
     const k = Math.max(0.5, Math.min(1, full / 380)),
       w = full / k,
       mid = w / 2;
-    c.translate(full / 2, 200);
+    // Lift a scaled-down scene off the bottom edge; its ground runs on below.
+    c.translate(full / 2, 200 - (1 - k) * 60);
     c.scale(k, k);
     c.translate(-mid, -200);
     if (kind === 'partners') {
@@ -489,7 +490,7 @@
       rect(6, 0, 18, w, 4);
       rect(6, mid - 3, 22, 6, 92);
       rect(6, 0, 112, w, 4);
-      rect(8, 0, 116, w, 84);
+      rect(8, 0, 116, w, 400);
       rect(3, 0, 148, w, 9);
       rect(2, 0, 157, w, 4);
       for (const dx of [-96, 0, 96]) {
@@ -501,7 +502,7 @@
         rect(1, mid + dx - 4, 144, 8, 4);
         headset(mid + dx + 46, 128, 0.82);
       }
-      rect(0, 0, 196, w, 4);
+      rect(3, 0, 196, w, 6);
     } else {
       rect(6, 0, 0, w, 200);
       dot(9, w * 0.18, 44, 15);
@@ -514,7 +515,7 @@
         pine(mid + 122, 172, 90, 1);
         pine(mid - 132, 172, 80, 1);
         for (let x = 0; x < w + 30; x += 18 + rand(22)) bush(x, 178 + rand(5), 8 + rand(12), 1);
-        rect(0, 0, 186, w, 14);
+        rect(0, 0, 186, w, 400);
         at(mid - 46, 190, 0.6, van);
       } else {
         at(mid, 162, 0.62, ranch);
@@ -522,7 +523,7 @@
         pine(mid - 150, 168, 84, 1);
         pine(mid + 150, 168, 78, 1);
         for (let x = 0; x < w + 30; x += 18 + rand(22)) bush(x, 172 + rand(5), 8 + rand(12), 1);
-        rect(0, 0, 180, w, 20);
+        rect(0, 0, 180, w, 400);
         at(mid - 104, 192, 0.46, van);
         at(mid, 192, 0.46, van);
         at(mid + 104, 192, 0.46, van);
