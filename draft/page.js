@@ -7,24 +7,37 @@ const SITE = {
   testLine: 'You pay nothing until you’ve heard Pik answer on your own test line.',
   testLineDays: '7', // how long a test line stays live
   showWeeklyLimit: false, // "We build a limited number of test lines each week": only switch on once it is true
-  fromPrice: '', // cheapest plan, e.g. '$199'
-  setupFee: '', // one-time, charged after the test, e.g. '$497'
-  plans: {
-    // [while working / during business hours, after hours, around the clock]
-    owners: [
-      { price: '', minutes: '' },
-      { price: '', minutes: '' },
-      { price: '', minutes: '' },
-    ],
-    companies: [
-      { price: '', minutes: '' },
-      { price: '', minutes: '' },
-      { price: '', minutes: '' },
-    ],
+  // Prices approved by Dean 15.12 16:05 (operations/vdiga/us-expansion/PRICING-US-2026-12-15.md §7).
+  // After a change here, run `python3 tools/build.py` so the static pages carry the same numbers.
+  owners: {
+    price: '$197', // a month
+    minutes: '500',
+    calls: 'about 200 calls',
+    overage: '$0.30', // a minute
+    setup: '$197', // after the test line
+    setupWaiver: '3 months', // prepay that waives setup
+    liveService: '$1.50', // what a live answering service charges a minute (PRICING §1d)
   },
-  partnerRate: '', // wholesale per minute, e.g. '$0.12'
+  companies: {
+    price: '$497', // a month, first location
+    minutes: '1,500',
+    extraPrice: '$247', // a month per extra location
+    extraMinutes: '1,000',
+    overage: '$0.25',
+    setup: '$697', // first location, after the test line
+    extraSetup: '$197', // per extra location
+    annualFree: '2 months', // free with annual prepay
+    customAbove: '10 locations or 10,000 minutes',
+  },
+  partners: {
+    rate: '$0.12', // a minute, all-in
+    volumeRate: '$0.11',
+    volumeAbove: '25,000', // minutes a month
+    minimum: '$500', // a month, prepaid credit
+    buildFee: '$297', // we build a client assistant, one-time
+  },
   address: '', // US postal address for the footer
-  leadEndpoint: '/api/lead',
+  leadEndpoint: 'api/lead', // relative to the site root, so it also works under a preview subpath
   email: 'hello@piksup.com',
 };
 
@@ -51,15 +64,11 @@ const SITE = {
     },
   };
 
+  const lookup = (path) => path.split('.').reduce((o, k) => o?.[k], SITE);
   function fill(root) {
-    const aud = body.dataset.aud;
     $$('[data-fill]', root).forEach((el) => {
-      const key = el.dataset.fill;
-      const value =
-        key === 'price' || key === 'minutes'
-          ? SITE.plans[aud]?.[el.closest('[data-plan]').dataset.plan]?.[key]
-          : SITE[key];
-      if (!value) return;
+      const value = lookup(el.dataset.fill);
+      if (!value || typeof value !== 'string') return;
       el.classList.remove('tbd');
       el.textContent = value;
     });
@@ -223,7 +232,7 @@ const SITE = {
   function mark(k) {
     body.dataset.aud = k || '';
     body.classList.toggle('chosen', !!k);
-    $$('[data-aud]').forEach((a) =>
+    $$('a[data-aud]').forEach((a) =>
       a.dataset.aud === k
         ? a.setAttribute('aria-current', a.matches('.aud-card') ? 'true' : 'page')
         : a.removeAttribute('aria-current'),
@@ -237,11 +246,14 @@ const SITE = {
       cta.firstChild.textContent = 'Get a test line ';
     }
   }
-  async function choose(k, { push = true, replace = false, scroll = true } = {}) {
+  let pending;
+  async function choose(k, { push = true, replace = false, scroll = true, save = true, instant = false } = {}) {
+    if (save) store.set(k);
     if (panel.dataset.aud === k) {
-      if (scroll) reveal();
+      if (scroll) reveal(instant);
       return;
     }
+    const token = (pending = {});
     let page;
     try {
       page = await load(k);
@@ -249,6 +261,7 @@ const SITE = {
       location.href = BASE + k + '/'; // the static page always works
       return;
     }
+    if (token !== pending) return; // a later tap won
     if (push) history.pushState({ aud: k }, '', page.url);
     else if (replace) history.replaceState({ aud: k }, '', page.url);
     stopStory();
@@ -269,21 +282,32 @@ const SITE = {
     fill(panel);
     window.pikStreet?.(panel);
     stopStory = initStory(panel);
-    store.set(k);
-    if (scroll) reveal();
+    delete html.dataset.saved;
+    bar();
+    if (scroll) reveal(instant);
   }
-  function reveal() {
-    const top = panel.getBoundingClientRect().top + scrollY - $('.site-head').offsetHeight;
-    scrollTo({ top, behavior: reduced.matches ? 'auto' : 'smooth' });
-    $('.seg-hero :is(h1,h2)', panel)?.focus({ preventScroll: true });
+  function reveal(instant) {
+    const hero = $('.seg-hero', panel);
+    if (!hero) return;
+    hero.scrollIntoView({ block: 'start', behavior: instant || reduced.matches ? 'auto' : 'smooth' });
+    $(':is(h1,h2)', hero)?.focus({ preventScroll: true });
   }
+  const homeHead = {
+    title: document.title,
+    desc: $('meta[name=description]').content,
+    canonical: $('link[rel=canonical]').href,
+  };
   function reset() {
     stopStory();
     stopStory = () => {};
     panel.innerHTML = '';
     delete panel.dataset.aud;
     mark('');
-    document.title = 'AI Answering Service and AI Receptionist | Piksup';
+    document.title = homeHead.title;
+    $('meta[name=description]').content = homeHead.desc;
+    $('link[rel=canonical]').href = homeHead.canonical;
+    store.set('');
+    bar();
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-aud]');
@@ -293,14 +317,36 @@ const SITE = {
   });
   addEventListener('popstate', () => {
     const k = AUDS.find((a) => location.href.startsWith(BASE + a + '/'));
-    if (k) choose(k, { push: false, scroll: false });
+    if (k) choose(k, { push: false, scroll: false, save: false });
     else if (HOME) reset();
   });
+  // Until a choice is made, a quiet bar offers the three versions once the cards have scrolled away.
+  const pickBar = $('.pick-bar'),
+    cards = $('.aud-cards');
+  let cardsAbove = false;
+  function bar() {
+    if (!pickBar) return;
+    pickBar.hidden = body.classList.contains('chosen') || !!html.dataset.saved || !cardsAbove;
+    body.classList.toggle('has-bar', !pickBar.hidden);
+  }
+  if (pickBar && cards)
+    addEventListener(
+      'scroll',
+      () => {
+        const above = cards.getBoundingClientRect().bottom < innerHeight * 0.3;
+        if (above !== cardsAbove) {
+          cardsAbove = above;
+          bar();
+        }
+      },
+      { passive: true },
+    );
   if (HOME) {
     const saved = store.get();
-    if (AUDS.includes(saved)) choose(saved, { push: false, replace: true, scroll: false });
+    const atHome = !AUDS.some((a) => location.href.startsWith(BASE + a + '/'));
+    if (AUDS.includes(saved)) choose(saved, { push: false, replace: atHome, save: false, instant: true });
     else (window.requestIdleCallback || setTimeout)(() => AUDS.forEach((k) => load(k).catch(() => {})));
-  } else store.set(panel.dataset.aud);
+  }
   $$('[data-home]').forEach((a) =>
     a.addEventListener('click', (e) => {
       if (!HOME) return;
@@ -345,7 +391,7 @@ const SITE = {
     button.disabled = true;
     let delivered = false;
     try {
-      const res = await fetch(new URL(SITE.leadEndpoint, location.origin), {
+      const res = await fetch(new URL(SITE.leadEndpoint, BASE), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ ...lead, audience: body.dataset.aud || 'unknown', page: location.href }),

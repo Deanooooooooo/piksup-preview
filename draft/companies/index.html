@@ -68,7 +68,18 @@
     "name": "United States"
    },
    "url": "https://piksup.com/companies/",
-   "description": "AI answering service for HVAC and plumbing companies, hotels and dealer groups. Pik answers the calls your team can’t take and emails you the details."
+   "description": "AI answering service for HVAC and plumbing companies, hotels and dealer groups. Pik answers the calls your team can’t take and emails you the details.",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "497",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": "497",
+     "priceCurrency": "USD",
+     "unitText": "month"
+    }
+   }
   },
   {
    "@type": "FAQPage",
@@ -123,6 +134,14 @@
     },
     {
      "@type": "Question",
+     "name": "What does it cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "$497 a month for your first location with 1,500 minutes, plus $247 and 1,000 minutes for each extra location, all minutes shared. Setup is $697 for the first location and $197 for each extra one, charged only after your test line."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "What if Pik gets something wrong?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -134,6 +153,8 @@
  ]
 }
     </script>
+    <script>try{var a=localStorage.getItem('piksup-audience');if(['owners','companies','partners'].indexOf(a)>-1)document.documentElement.dataset.saved=a}catch(e){}</script>
+    <noscript><style>#request{display:none}</style></noscript>
     <link rel="preload" href="../geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../page.css" />
     <script defer src="../page.js"></script>
@@ -170,10 +191,10 @@
     <main id="main">
       <div id="aud" data-aud="companies">
       <div class="intro seg-hero">
-        <h1 tabindex="-1">An AI answering service for the calls your team can’t take.</h1>
+        <h1 tabindex="-1">An AI answering service for busy service companies.</h1>
         <p class="sub">Pik is an AI receptionist for the calls your team can’t get to. It answers as your company, takes down what the caller needs and how to reach them, and emails you the details. We build it from your website. <span data-fill="testLine">You pay nothing until you’ve heard Pik answer on your own test line.</span></p>
         <div class="actions"><a href="#test" class="btn primary">Get my test line <svg><use href="#arrow" /></svg></a><a href="#demo" class="btn outline" data-tel><svg><use href="#handset" /></svg>Call Pik</a></div>
-        <p class="terms">For HVAC and plumbing companies, hotels and inns, and dealer groups. Month to month, and you keep your numbers.</p>
+        <p class="terms">For HVAC and plumbing companies, hotels and inns, and dealer groups. From $497 a month, month to month, and you keep your numbers.</p>
       </div>
       <section class="story wrap" aria-labelledby="how-title" id="how" tabindex="-1">
         <h2 class="vh" id="how-title">How Pik handles a call your team misses</h2>
@@ -281,7 +302,7 @@
           <p>Pik is an AI receptionist for the moments nobody on your team is free.</p>
         </div>
         <ul>
-          <li><strong>HVAC and plumbing, several locations</strong><span class="when">Monday, 8:10 a.m., every line busy</span><q>Our furnace won’t turn on. Can someone come out today?</q></li>
+          <li><strong>HVAC and plumbing, several locations</strong><span class="when">Monday, 8:10 a.m., every line busy</span><q>Is your Dublin office open today? Our furnace won’t turn on.</q></li>
           <li><strong>Hotel group</strong><span class="when">10:15 p.m., front desk on another call</span><q>Do you take dogs? And can someone call me about a room for Friday?</q></li>
           <li><strong>Dealer service department</strong><span class="when">Saturday, 4:30 p.m., service desk closed</span><q>My check engine light came on. Can I bring the car in Monday?</q></li>
         </ul>
@@ -303,7 +324,7 @@
           <div><dt>Do we keep our phone numbers?</dt><dd>Yes. Your lines forward the calls nobody answers to Pik. On most mobiles that’s a short carrier code, and business phone systems have a forwarding setting. We email you the steps for yours, and you can turn it off the same way.</dd></div>
           <div><dt>What happens to our callers’ information?</dt><dd>Calls and transcripts are stored on our servers in Germany. Recordings are kept for 30 days unless you choose a different period, from 1 day to 2 years. Speech and AI processing use providers in the US and the EU. You can get a copy of your data or have your account deleted.</dd></div>
           <div><dt>Is there a contract?</dt><dd>No yearly contract. Plans are month to month.</dd></div>
-          <div><dt>What does it cost?</dt><dd>Plans start at <span class="tbd" data-fill="fromPrice">[Price]</span> a month, depending on when you want Pik to answer, plus a one-time setup fee of <span class="tbd" data-fill="setupFee">[Setup fee]</span>. <span data-fill="testLine">You pay nothing until you’ve heard Pik answer on your own test line.</span></dd></div>
+          <div><dt>What does it cost?</dt><dd><span data-fill="companies.price">$497</span> a month for your first location with <span data-fill="companies.minutes">1,500</span> minutes, plus <span data-fill="companies.extraPrice">$247</span> and <span data-fill="companies.extraMinutes">1,000</span> minutes for each extra location, all minutes shared. Setup is <span data-fill="companies.setup">$697</span> for the first location and <span data-fill="companies.extraSetup">$197</span> for each extra one, charged only after your test line.</dd></div>
           <div><dt>What if Pik gets something wrong?</dt><dd>You get an email after each call Pik takes, so you see who called and what they needed and can call back. Tell us what to change and we update what Pik knows.</dd></div>
         </dl>
         <div class="actions faq-cta"><a href="#test" class="btn primary">Get my test line <svg><use href="#arrow" /></svg></a><span>Or email <a href="mailto:hello@piksup.com">hello@piksup.com</a></span></div>
@@ -329,15 +350,39 @@
       </section>
       <section class="inner plans-sec" id="pricing">
         <div>
-          <h2>When should<br />Pik answer?</h2>
-          <p>Pick the hours you want covered. All plans are month to month. <span data-fill="testLine">You pay nothing until you’ve heard Pik answer on your own test line.</span></p>
+          <h2>Piksup Company</h2>
+          <p class="start-here">Most companies start here</p>
+          <p class="price-big"><span data-fill="companies.price">$497</span> <small>a month for your first location</small></p>
+          <p><span data-fill="companies.minutes">1,500</span> minutes included. Each extra location adds <span data-fill="companies.extraPrice">$247</span> a month and <span data-fill="companies.extraMinutes">1,000</span> minutes, and all minutes are shared. After that it’s <span data-fill="companies.overage">$0.25</span> a minute.</p>
+          <p class="fine">For example, 3 locations cost $991 a month for 3,500 minutes, and 5 locations $1,485 for 5,500 minutes.</p>
+          <p class="fine">Setup is <span data-fill="companies.setup">$697</span> for the first location and <span data-fill="companies.extraSetup">$197</span> for each extra one, charged only after your test line. Month to month, or prepay a year and get <span data-fill="companies.annualFree">2 months</span> free. More than <span data-fill="companies.customAbove">10 locations or 10,000 minutes</span>? We’ll quote it.</p>
           <a href="#test" class="btn primary">Get my test line <svg><use href="#arrow" /></svg></a>
         </div>
-        <dl class="plans">
-            <div data-plan="0"><dt>During business hours<small>Calls your team doesn’t pick up while you’re open</small></dt><dd><span class="tbd" data-fill="price">[Price]</span> <small>/ month</small><small class="mins"><span class="tbd" data-fill="minutes">[Minutes]</span> included</small></dd></div>
-            <div data-plan="1"><dt>After hours<small>Evenings, nights and weekends, while you’re closed</small></dt><dd><span class="tbd" data-fill="price">[Price]</span> <small>/ month</small><small class="mins"><span class="tbd" data-fill="minutes">[Minutes]</span> included</small></dd></div>
-            <div data-plan="2"><dt>Around the clock<small>Day and night, when nobody on your team picks up</small></dt><dd><span class="tbd" data-fill="price">[Price]</span> <small>/ month</small><small class="mins"><span class="tbd" data-fill="minutes">[Minutes]</span> included</small></dd></div>
-        </dl>
+        <div>
+          <h3 class="inc-title">Included</h3>
+          <ul class="inc">
+          <li>Everything in Piksup Owner: built from your website, answers in your company’s name, an email after each call</li>
+          <li>Hours and answers set for each location</li>
+          <li>Answers when you’re busy, after hours or around the clock: you pick</li>
+          <li>Can book into Google Calendar or Cal.com</li>
+          <li>A monthly review of your calls</li>
+          <li>Changes handled first in line</li>
+          </ul>
+        </div>
+      </section>
+      <section class="inner tools" aria-labelledby="tools-title">
+        <div>
+          <h2 id="tools-title">Works with your tools</h2>
+          <p>Included in every plan.</p>
+        </div>
+        <div>
+          <ul>
+          <li><strong>Booking</strong><span>Pik can book appointments into Google Calendar or Cal.com.</span></li>
+          <li><strong>Email</strong><span>You get a summary by email after each call Pik takes.</span></li>
+          <li><strong>Webhook</strong><span>Each call can be sent to your own system by webhook.</span></li>
+          </ul>
+          <p class="tools-end">Need it in your own system? We connect it on request.</p>
+        </div>
       </section>
       </div>
       <section class="inner test-sec" id="test">

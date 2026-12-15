@@ -2017,3 +2017,364 @@ body[data-aud="partners"] #test {
   margin-inline: auto;
   text-wrap: balance;
 }
+/* v3 pricing + included tools */
+.plans-sec h2 {
+  font-size: clamp(32px, 3vw, 42px);
+}
+.price-big {
+  margin: 14px 0 6px !important;
+  font-size: clamp(40px, 3.6vw, 54px) !important;
+  font-weight: 560;
+  letter-spacing: -0.05em !important;
+  line-height: 1.05 !important;
+  color: var(--ink) !important;
+}
+.price-big small {
+  font-size: 17px;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  color: var(--gray);
+}
+.plans-sec p.fine,
+.partners-head p {
+  font-size: 16px;
+  margin-top: 0;
+}
+.start-here {
+  display: inline-block;
+  margin: 12px 0 0 !important;
+  padding: 3px 10px;
+  border: 1px solid #d5defb;
+  border-radius: 99px;
+  background: #f1f5ff;
+  color: var(--blue) !important;
+  font-size: 13px !important;
+  font-weight: 550;
+  letter-spacing: -0.01em !important;
+}
+.inc-title {
+  font-size: 15px;
+  font-weight: 560;
+  color: var(--gray);
+  letter-spacing: -0.01em;
+}
+.inc {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.inc li {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.tools {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1.07fr;
+  gap: 10%;
+  padding: 72px 0 80px;
+}
+.tools h2 {
+  font-size: clamp(28px, 2.6vw, 36px);
+}
+.tools > div > p {
+  margin-top: 10px;
+  font-size: 17px;
+}
+.tools ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.tools li {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.tools li strong {
+  font-weight: 560;
+}
+.tools li span {
+  color: var(--gray);
+}
+.tools .tools-end {
+  margin-top: 16px;
+  font-size: 16px;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .tools {
+    display: block;
+    padding: 46px 0 50px;
+  }
+  .tools ul {
+    margin-top: 22px;
+  }
+  .tools li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    font-size: 16px;
+  }
+  .inc-title {
+    margin-top: 34px;
+  }
+  .inc li {
+    font-size: 16px;
+  }
+}
+.price-big small {
+  white-space: nowrap;
+}
+/* v3.1: the choice is the hero (Dean 15.12): big scene cards, real heading, pick bar until chosen */
+.home-hero {
+  padding-bottom: 20px;
+}
+.home-hero h1 {
+  font-size: clamp(44px, 4.2vw, 66px);
+}
+.pick-title {
+  margin: 30px auto 0;
+  font-size: clamp(26px, 2.3vw, 34px);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.aud-cards {
+  max-width: 1280px;
+  gap: 18px;
+  margin-top: 22px;
+}
+.aud-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  min-height: 0;
+  position: relative;
+}
+.aud-card .vignette {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 15vw, 210px);
+  border-bottom: 1px solid var(--line);
+  background: #d6eaff;
+}
+.aud-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 64px 24px 24px;
+}
+.aud-card strong {
+  font-size: clamp(22px, 1.9vw, 28px);
+}
+.aud-card .aud-out {
+  margin: 0;
+  font-size: 17px;
+  grid-column: auto;
+}
+.aud-card .aud-price {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 560;
+  color: var(--blue);
+  letter-spacing: -0.01em;
+}
+.aud-card .aud-price .tbd {
+  font-weight: 500;
+}
+.aud-card > svg {
+  position: absolute;
+  right: 22px;
+  bottom: 26px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+}
+.aud-card:hover > svg {
+  color: var(--ink);
+}
+.neutral {
+  margin-top: 56px;
+}
+.neutral > div p {
+  margin-top: 12px;
+  font-size: 17px;
+}
+html[data-saved] .neutral {
+  display: none;
+}
+.pick-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 520;
+  color: var(--gray);
+}
+.pick-bar[hidden] {
+  display: none;
+}
+.pick-bar a {
+  color: var(--blue);
+  padding: 6px 4px;
+}
+.pick-bar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.seg-hero {
+  scroll-margin-top: 84px;
+}
+[data-page='home'] .seg-hero h2 {
+  font-size: clamp(32px, 3vw, 46px);
+}
+.faq h2,
+.calls h2 {
+  text-wrap: balance;
+}
+@media (max-width: 1020px) {
+  .aud-cards {
+    max-width: 560px;
+  }
+  .aud-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .aud-card .vignette {
+    width: 38%;
+    height: auto;
+    min-height: 132px;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    flex: none;
+  }
+  .aud-body {
+    padding: 18px 50px 18px 18px;
+    gap: 5px;
+  }
+  .aud-card > svg {
+    right: 16px;
+    bottom: 20px;
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .home-hero {
+    padding-top: 26px;
+  }
+  .home-hero h1 {
+    font-size: clamp(32px, 8.6vw, 40px);
+  }
+  .pick-title {
+    margin-top: 20px;
+    font-size: 23px;
+  }
+  .aud-cards {
+    margin-top: 14px;
+    gap: 10px;
+  }
+  .aud-card strong {
+    font-size: 19px;
+  }
+  .aud-card .aud-out {
+    font-size: 15px;
+  }
+  .aud-card .aud-price {
+    margin-top: 2px;
+    font-size: 14px;
+  }
+  .neutral {
+    margin-top: 30px;
+  }
+  .pick-bar {
+    top: auto;
+    bottom: 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--line);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    font-size: 15px;
+    gap: 4px 8px;
+  }
+  .pick-bar span {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+  }
+  .pick-bar a {
+    padding: 8px 6px;
+  }
+  .seg-hero {
+    scroll-margin-top: 72px;
+  }
+}
+@media (max-width: 420px) {
+  .aud-card .vignette {
+    width: 34%;
+    min-height: 120px;
+  }
+  .aud-body {
+    padding: 14px 42px 14px 14px;
+  }
+}
+@media (max-width: 760px) and (max-height: 620px) {
+  .home-hero {
+    padding-top: 14px;
+  }
+  .home-hero h1 {
+    font-size: 30px;
+  }
+  .pick-title {
+    margin-top: 12px;
+    font-size: 21px;
+  }
+  .aud-card .vignette {
+    min-height: 104px;
+  }
+  .aud-card .aud-out {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .aud-body {
+    padding-block: 11px;
+    gap: 3px;
+  }
+}
+
+.aud-card .aud-price span,
+.aud-card .aud-out {
+  grid-column: auto;
+}
+.aud-card .aud-price span {
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+.aud-card .aud-price .tbd {
+  color: var(--gray);
+}
+@media (max-width: 760px) {
+  body.has-bar {
+    padding-bottom: 96px;
+  }
+}
