@@ -36,6 +36,17 @@ const SITE = {
     minimum: '$500', // a month, prepaid credit
     buildFee: '$297', // we build a client assistant, one-time
   },
+  // English greeting recordings for the partner template gallery (Felix). Empty = disabled placeholder; never fake audio.
+  templateAudio: {
+    trades: '',
+    hvac: '',
+    salon: '',
+    restaurant: '',
+    law: '',
+    realestate: '',
+    carrepair: '',
+    hotel: '',
+  },
   address: '', // US postal address for the footer
   leadEndpoint: 'api/lead', // relative to the site root, so it also works under a preview subpath
   email: 'hello@piksup.com',
@@ -73,6 +84,14 @@ const SITE = {
       el.textContent = value;
     });
     if (SITE.demoTel) $$('[data-tel]', root).forEach((a) => (a.href = 'tel:' + SITE.demoTel));
+    $$('.tpl-play', root).forEach((b) => {
+      const url = SITE.templateAudio[b.dataset.audio];
+      if (!url) return;
+      b.disabled = false;
+      b.dataset.src = url;
+      b.lastElementChild.className = '';
+      b.lastElementChild.textContent = 'Play greeting';
+    });
     const limit = $('.test-sec .limit');
     if (limit) limit.hidden = !SITE.showWeeklyLimit;
   }
@@ -194,6 +213,22 @@ const SITE = {
     return () => ac.abort();
   }
 
+  // One greeting plays at a time.
+  let playing;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.tpl-play');
+    if (!b || !b.dataset.src) return;
+    const same = playing?.button === b;
+    playing?.audio.pause();
+    playing?.button.setAttribute('aria-pressed', 'false');
+    playing = null;
+    if (same) return;
+    const audio = new Audio(b.dataset.src);
+    audio.onended = () => b.setAttribute('aria-pressed', 'false');
+    audio.play();
+    b.setAttribute('aria-pressed', 'true');
+    playing = { audio, button: b };
+  });
   html.classList.add('ready');
   const panel = $('#aud');
   let stopStory = initStory(panel);
