@@ -31,6 +31,10 @@ const SITE = {
   },
   partners: {
     rate: '$0.12', // a minute, all-in, pay as you go (Dean 16:55: no minimum, no tiers on the site)
+    // Free starting credit (Dean 16:56). Platform support still to be confirmed by Felix.
+    showFreeCredit: true,
+    freeCredit: '$5',
+    freeCreditMinutes: '40',
     buildFee: '$297', // we build a client assistant, one-time
   },
   address: '', // US postal address for the footer
@@ -70,6 +74,7 @@ const SITE = {
       el.textContent = value;
     });
     if (SITE.demoTel) $$('[data-tel]', root).forEach((a) => (a.href = 'tel:' + SITE.demoTel));
+    $$('[data-show="freeCredit"]', root).forEach((el) => (el.hidden = !SITE.partners.showFreeCredit));
     const limit = $('.test-sec .limit');
     if (limit) limit.hidden = !SITE.showWeeklyLimit;
   }
