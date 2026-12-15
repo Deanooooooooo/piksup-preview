@@ -452,6 +452,19 @@
       rect(1, -1.5, 9, 3, 13);
     });
   }
+  function office(x, y) {
+    // A one-storey office and depot front with a sign band.
+    rect(2, x - 150, y - 82, 300, 82);
+    rect(1, x - 156, y - 90, 312, 10);
+    rect(4, x - 64, y - 76, 128, 15);
+    for (let i = 0; i < 4; i++) rect(5, x - 136 + i * 30, y - 52, 20, 22);
+    rect(1, x - 10, y - 46, 30, 46);
+    rect(5, x - 6, y - 42, 22, 18);
+    for (const gx of [x + 40, x + 92]) {
+      rect(3, gx, y - 56, 46, 56);
+      for (let j = 1; j < 6; j++) rect(2, gx, y - 56 + j * 9.5, 46, 1.2);
+    }
+  }
   function vignette(canvas, kind) {
     const width = canvas.clientWidth,
       height = canvas.clientHeight;
@@ -468,7 +481,7 @@
     c.scale(unit * dpr, unit * dpr);
     rect(kind === 'partners' ? 7 : 6, 0, 0, full, 200);
     // Narrow cards (phones) get the same scene, scaled down from the bottom centre.
-    const k = Math.max(0.5, Math.min(1, full / 380)),
+    const k = Math.max(0.72, Math.min(1, full / 380)),
       w = full / k,
       mid = w / 2;
     // Lift a scaled-down scene off the bottom edge; its ground runs on below.
@@ -477,7 +490,7 @@
     c.translate(-mid, -200);
     if (kind === 'partners') {
       // A quiet desk with headsets, seen from the front, the street through the window behind.
-      rect(7, 0, 0, w, 200);
+      rect(6, 0, 0, w, 200);
       c.save();
       c.beginPath();
       c.rect(mid - 120, 22, 240, 92);
@@ -487,10 +500,10 @@
       ridge(92, 10, 4, w, 0);
       ridge(106, 10, 3, w, 10);
       c.restore();
-      rect(6, 0, 18, w, 4);
-      rect(6, mid - 3, 22, 6, 92);
-      rect(6, 0, 112, w, 4);
-      rect(8, 0, 116, w, 400);
+      rect(4, 0, 18, w, 4);
+      rect(4, mid - 3, 22, 6, 92);
+      rect(4, 0, 112, w, 4);
+      rect(7, 0, 116, w, 400);
       rect(3, 0, 148, w, 9);
       rect(2, 0, 157, w, 4);
       for (const dx of [-96, 0, 96]) {
@@ -500,7 +513,7 @@
         rect(4, mid + dx - 25, 119, 44, 3);
         rect(4, mid + dx - 25, 126, 22, 3);
         rect(1, mid + dx - 4, 144, 8, 4);
-        headset(mid + dx + 46, 128, 0.82);
+        headset(mid + dx + 47, 126, 1.05);
       }
       rect(3, 0, 196, w, 6);
     } else {
@@ -518,8 +531,7 @@
         rect(0, 0, 186, w, 400);
         at(mid - 46, 190, 0.6, van);
       } else {
-        at(mid, 162, 0.62, ranch);
-        rect(1, mid - 60, 90, 120, 10);
+        office(mid, 172);
         pine(mid - 150, 168, 84, 1);
         pine(mid + 150, 168, 78, 1);
         for (let x = 0; x < w + 30; x += 18 + rand(22)) bush(x, 172 + rand(5), 8 + rand(12), 1);
@@ -535,12 +547,18 @@
     document.querySelectorAll('canvas.vignette').forEach((cv) => vignette(cv, cv.dataset.kind));
   }
   if (document.querySelector('canvas.vignette')) {
-    vignettes();
-    let t;
-    addEventListener('resize', () => {
-      clearTimeout(t);
-      t = setTimeout(vignettes, 150);
-    });
+    // Redraw when a card changes size for any reason (resize, font swap, text wrap).
+    const seen = new WeakMap();
+    const ro = new ResizeObserver((entries) =>
+      entries.forEach(({ target }) => {
+        const key = target.clientWidth + 'x' + target.clientHeight;
+        if (seen.get(target) !== key) {
+          seen.set(target, key);
+          vignette(target, target.dataset.kind);
+        }
+      }),
+    );
+    document.querySelectorAll('canvas.vignette').forEach((cv) => ro.observe(cv));
   }
   // Paint one story (the page may swap the story in place for another audience).
   let watcher;

@@ -27,13 +27,10 @@ const SITE = {
     setup: '$697', // first location, after the test line
     extraSetup: '$197', // per extra location
     annualFree: '2 months', // free with annual prepay
-    customAbove: '10 locations or 10,000 minutes',
+    customAbove: '10 locations',
   },
   partners: {
-    rate: '$0.12', // a minute, all-in
-    volumeRate: '$0.11',
-    volumeAbove: '25,000', // minutes a month
-    minimum: '$500', // a month, prepaid credit
+    rate: '$0.12', // a minute, all-in, pay as you go (Dean 16:55: no minimum, no tiers on the site)
     buildFee: '$297', // we build a client assistant, one-time
   },
   // English greeting recordings for the partner template gallery (Felix). Empty = disabled placeholder; never fake audio.
@@ -284,11 +281,11 @@ const SITE = {
   let pending;
   async function choose(k, { push = true, replace = false, scroll = true, save = true, instant = false } = {}) {
     if (save) store.set(k);
+    const token = (pending = {});
     if (panel.dataset.aud === k) {
       if (scroll) reveal(instant);
       return;
     }
-    const token = (pending = {});
     let page;
     try {
       page = await load(k);
