@@ -245,7 +245,7 @@ const SITE = {
       cta.firstChild.textContent = 'Talk to us ';
     } else {
       cta.href = '#test';
-      cta.firstChild.textContent = 'Get a test line ';
+      cta.firstChild.textContent = 'Free test line ';
     }
   }
   let pending;
