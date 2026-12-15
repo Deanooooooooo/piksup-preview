@@ -2418,7 +2418,6 @@ body:not(.chosen) footer {
 }
 /* /partners/ funnel (agencies first) */
 .p-how,
-.p-templates,
 .p-margin,
 .p-gets,
 .p-cc,
@@ -2430,7 +2429,6 @@ body:not(.chosen) footer {
   margin-top: 64px;
 }
 .p-how h2,
-.p-templates h2,
 .p-margin h2,
 .p-gets h2,
 .p-cc h2 {
@@ -2532,86 +2530,6 @@ body:not(.chosen) footer {
   opacity: 0.75;
   font-weight: 450;
 }
-.tpl-frame {
-  margin-top: 30px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: #f7f8fa;
-  padding: 16px;
-}
-.tpl-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-.tpl {
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
-}
-.tpl-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.tpl-top strong {
-  font-size: 16px;
-  font-weight: 580;
-  letter-spacing: -0.02em;
-}
-.tpl-tag {
-  font-size: 11.5px;
-  font-weight: 550;
-  color: var(--blue);
-  background: #f1f5ff;
-  border: 1px solid #d5defb;
-  border-radius: 99px;
-  padding: 1px 8px;
-  white-space: nowrap;
-}
-.tpl p {
-  margin-top: 6px;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.tpl blockquote {
-  margin: 10px 0 12px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--ink);
-  flex: 1;
-}
-.tpl-play {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 550;
-  color: var(--blue);
-}
-.tpl-play svg {
-  width: 30px;
-  height: 30px;
-  padding: 8px;
-  border-radius: 50%;
-  border: 1px solid #cdd1da;
-}
-.tpl-play:disabled {
-  opacity: 1;
-  color: var(--gray);
-}
-.tpl-play[aria-pressed='true'] svg {
-  border-color: var(--blue);
-  background: #f1f5ff;
-}
 .p-margin,
 .p-cc {
   display: grid;
@@ -2694,9 +2612,6 @@ body:not(.chosen) footer {
   font-size: 14px;
 }
 @media (max-width: 1020px) {
-  .tpl-grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .moments {
     grid-template-columns: 1fr;
     max-width: 460px;
@@ -2704,8 +2619,7 @@ body:not(.chosen) footer {
 }
 @media (max-width: 760px) {
   .p-how,
-  .p-templates,
-  .p-margin,
+    .p-margin,
   .p-gets,
   .p-cc,
   .p-final {
@@ -2718,13 +2632,6 @@ body:not(.chosen) footer {
   .p-cc p,
   .p-final p {
     font-size: 17px;
-  }
-  .tpl-frame {
-    margin-inline: -8px;
-    padding: 10px;
-  }
-  .tpl-grid {
-    grid-template-columns: 1fr;
   }
   .p-margin,
   .p-cc {
