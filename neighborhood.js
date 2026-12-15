@@ -273,8 +273,7 @@
     for (let i = 0; i < 13; i++) rect(1, -81 + i * 9, -88, 2, 7);
     for (let y of [-88, -83]) rect(0, -92, y, 130, 2.4);
   }
-  function wallpaper() {
-    const paper = document.querySelector('.wallpaper');
+  function wallpaper(paper) {
     paper.width = 720;
     paper.height = 960;
     c = paper.getContext('2d');
@@ -436,17 +435,151 @@
     }
     c.putImageData(data, 0, 0);
   }
-  const stage = document.querySelector('.scene');
-  let last = '';
-  function draw() {
-    const w = stage.clientWidth,
-      h = stage.clientHeight,
-      key = w + '-' + h;
-    if (last === key || !w || !h) return;
-    last = key;
-    document.querySelectorAll('.art').forEach((el, i) => paint(el, w, h, i === 1));
+  // Small scenes for the audience cards, cut from the same street in the morning ink.
+  function headset(x, y, s) {
+    at(x, y, s, () => {
+      c.lineCap = 'round';
+      c.strokeStyle = rgba(0);
+      c.lineWidth = 3.2;
+      c.beginPath();
+      c.arc(0, 0, 13, Math.PI * 1.05, Math.PI * 1.95);
+      c.stroke();
+      rect(0, -16, -2, 7, 12);
+      rect(0, 9, -2, 7, 12);
+      line(1, 1.6, 12, 9, 12, 16, 3, 18);
+      dot(1, 2, 18, 2.2);
+      rect(1, -6, 22, 12, 4);
+      rect(1, -1.5, 9, 3, 13);
+    });
   }
-  wallpaper();
-  draw();
-  new ResizeObserver(draw).observe(stage);
+  function office(x, y) {
+    // A one-storey office and depot front with a sign band.
+    rect(2, x - 150, y - 82, 300, 82);
+    rect(1, x - 156, y - 90, 312, 10);
+    rect(4, x - 64, y - 76, 128, 15);
+    for (let i = 0; i < 4; i++) rect(5, x - 136 + i * 30, y - 52, 20, 22);
+    rect(1, x - 10, y - 46, 30, 46);
+    rect(5, x - 6, y - 42, 22, 18);
+    for (const gx of [x + 40, x + 92]) {
+      rect(3, gx, y - 56, 46, 56);
+      for (let j = 1; j < 6; j++) rect(2, gx, y - 56 + j * 9.5, 46, 1.2);
+    }
+  }
+  function vignette(canvas, kind) {
+    const width = canvas.clientWidth,
+      height = canvas.clientHeight;
+    if (!width || !height) return;
+    seed = { owners: 71, companies: 72, partners: 73 }[kind] || 70;
+    day = true;
+    colors = light;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    c = canvas.getContext('2d', { alpha: false });
+    const unit = height / 200,
+      full = width / unit;
+    c.scale(unit * dpr, unit * dpr);
+    rect(kind === 'partners' ? 7 : 6, 0, 0, full, 200);
+    // Narrow cards (phones) get the same scene, scaled down from the bottom centre.
+    const k = Math.max(0.72, Math.min(1, full / 380)),
+      w = full / k,
+      mid = w / 2;
+    // Lift a scaled-down scene off the bottom edge; its ground runs on below.
+    c.translate(full / 2, 200 - (1 - k) * 60);
+    c.scale(k, k);
+    c.translate(-mid, -200);
+    if (kind === 'partners') {
+      // A quiet desk with headsets, seen from the front, the street through the window behind.
+      rect(6, 0, 0, w, 200);
+      c.save();
+      c.beginPath();
+      c.rect(mid - 120, 22, 240, 92);
+      c.clip();
+      rect(5, mid - 120, 22, 240, 92);
+      cloud(mid - 60, 52, 90, 8, 6);
+      ridge(92, 10, 4, w, 0);
+      ridge(106, 10, 3, w, 10);
+      c.restore();
+      rect(4, 0, 18, w, 4);
+      rect(4, mid - 3, 22, 6, 92);
+      rect(4, 0, 112, w, 4);
+      rect(7, 0, 116, w, 400);
+      rect(3, 0, 148, w, 9);
+      rect(2, 0, 157, w, 4);
+      for (const dx of [-96, 0, 96]) {
+        rect(1, mid + dx - 32, 104, 64, 40);
+        rect(6, mid + dx - 29, 107, 58, 33);
+        rect(4, mid + dx - 25, 112, 30, 3);
+        rect(4, mid + dx - 25, 119, 44, 3);
+        rect(4, mid + dx - 25, 126, 22, 3);
+        rect(1, mid + dx - 4, 144, 8, 4);
+        headset(mid + dx + 47, 126, 1.05);
+      }
+      rect(3, 0, 196, w, 6);
+    } else {
+      rect(6, 0, 0, w, 200);
+      dot(9, w * 0.18, 44, 15);
+      cloud(w * 0.62, 50, 110, 9, 7);
+      cloud(w * 0.08, 74, 90, 7, 7);
+      ridge(110, 12, 4, w, 0);
+      ridge(132, 14, 3, w, 8);
+      if (kind === 'owners') {
+        at(mid + 50, 170, 0.5, cottage.bind(null, 0.5), true);
+        pine(mid + 122, 172, 90, 1);
+        pine(mid - 132, 172, 80, 1);
+        for (let x = 0; x < w + 30; x += 18 + rand(22)) bush(x, 178 + rand(5), 8 + rand(12), 1);
+        rect(0, 0, 186, w, 400);
+        at(mid - 46, 190, 0.6, van);
+      } else {
+        office(mid, 172);
+        pine(mid - 150, 168, 84, 1);
+        pine(mid + 150, 168, 78, 1);
+        for (let x = 0; x < w + 30; x += 18 + rand(22)) bush(x, 172 + rand(5), 8 + rand(12), 1);
+        rect(0, 0, 180, w, 400);
+        at(mid - 104, 192, 0.46, van);
+        at(mid, 192, 0.46, van);
+        at(mid + 104, 192, 0.46, van);
+      }
+    }
+    grain(canvas, 0.12);
+  }
+  function vignettes() {
+    document.querySelectorAll('canvas.vignette').forEach((cv) => vignette(cv, cv.dataset.kind));
+  }
+  if (document.querySelector('canvas.vignette')) {
+    // Redraw when a card changes size for any reason (resize, font swap, text wrap).
+    const seen = new WeakMap();
+    const ro = new ResizeObserver((entries) =>
+      entries.forEach(({ target }) => {
+        const key = target.clientWidth + 'x' + target.clientHeight;
+        if (seen.get(target) !== key) {
+          seen.set(target, key);
+          vignette(target, target.dataset.kind);
+        }
+      }),
+    );
+    document.querySelectorAll('canvas.vignette').forEach((cv) => ro.observe(cv));
+  }
+  // Paint one story (the page may swap the story in place for another audience).
+  let watcher;
+  function paintStory(root = document) {
+    const stage = root.querySelector('.scene');
+    if (!stage) return;
+    watcher?.disconnect();
+    let last = '';
+    function draw() {
+      const w = stage.clientWidth,
+        h = stage.clientHeight,
+        key = w + '-' + h;
+      if (last === key || !w || !h) return;
+      last = key;
+      root.querySelectorAll('.art').forEach((el, i) => paint(el, w, h, i === 1));
+    }
+    wallpaper(root.querySelector('.wallpaper'));
+    draw();
+    watcher = new ResizeObserver(draw);
+    watcher.observe(stage);
+  }
+  window.pikStreet = paintStory;
+  paintStory();
 })();

@@ -1,77 +1,85 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="./" data-page="home">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex, nofollow">
     <title>AI Answering Service and AI Receptionist | Piksup</title>
-    <meta
-      name="description"
-      content="AI answering service for HVAC and plumbing companies, hotels and dealer groups. Pik answers the calls your team can’t take and emails you the details."
-    />
+    <meta name="description" content="AI answering service for owner-operators, busy service companies and call centers. Pik answers the calls you can’t take and emails you the details." />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="canonical" href="https://piksup.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Piksup" />
     <meta property="og:url" content="https://piksup.com/" />
-    <meta property="og:title" content="Piksup: an AI answering service for the calls your team can’t take" />
-    <meta property="og:description" content="When the lines are busy or the office is closed, Pik answers in your company’s name and emails you the details. We build it from your website." />
+    <meta property="og:title" content="AI Answering Service and AI Receptionist" />
+    <meta property="og:description" content="AI answering service for owner-operators, busy service companies and call centers. Pik answers the calls you can’t take and emails you the details." />
     <meta property="og:image" content="https://piksup.com/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Piksup: An AI answering service for the calls your team can’t take, above a phone showing an incoming call at 7:40 p.m." />
+    <meta property="og:image:alt" content="Piksup: an AI answering service, above a phone showing an incoming call at 7:40 p.m." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://piksup.com/#org",
-            "name": "Piksup",
-            "legalName": "Raboti DPK",
-            "url": "https://piksup.com/",
-            "logo": "https://piksup.com/wordmark.png",
-            "email": "hello@piksup.com",
-            "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "hello@piksup.com", "availableLanguage": "English" },
-            "founder": [
-              { "@type": "Person", "name": "Dean Dechev", "jobTitle": "Co-founder", "sameAs": "https://www.linkedin.com/in/dean-dechev/" },
-              { "@type": "Person", "name": "Mariyan Dechev", "jobTitle": "Co-founder, software architect and AI engineer", "sameAs": "https://www.linkedin.com/in/mariyan-dechev-devops/" }
-            ]
-          },
-          {
-            "@type": "Service",
-            "name": "Piksup AI answering service",
-            "serviceType": "AI answering service",
-            "alternateName": "AI receptionist",
-            "provider": { "@id": "https://piksup.com/#org" },
-            "areaServed": { "@type": "Country", "name": "United States" },
-            "description": "Pik is an AI receptionist for the calls your team can’t get to. It answers as your company, takes down what the caller needs and how to reach them, and emails you the details. We build it from your website."
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              { "@type": "Question", "name": "Will it sound like a robot?", "acceptedAnswer": { "@type": "Answer", "text": "Pik is an AI, and it says so at the start of every call. Call the demo line and judge the voice yourself." } },
-              { "@type": "Question", "name": "How does it know our business?", "acceptedAnswer": { "@type": "Answer", "text": "We build Pik from your website: your services and whatever else your pages tell customers. Then you call your test line and ask it what your customers ask." } },
-              { "@type": "Question", "name": "What about urgent calls?", "acceptedAnswer": { "@type": "Answer", "text": "Pik takes the caller’s details and emails you when the call ends. With email alerts on, the message shows up on your phone. Pik doesn’t transfer calls or send text alerts today." } },
-              { "@type": "Question", "name": "Do we keep our phone numbers?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your lines forward the calls nobody answers to Pik. On most mobiles that’s a short carrier code, and business phone systems have a forwarding setting. We email you the steps for yours, and you can turn it off the same way." } },
-              { "@type": "Question", "name": "What happens to our callers’ information?", "acceptedAnswer": { "@type": "Answer", "text": "Calls and transcripts are stored on our servers in Germany. Recordings are kept for 30 days unless you choose a different period, from 1 day to 2 years. Speech and AI processing use providers in the US and the EU. You can get a copy of your data or have your account deleted." } },
-              { "@type": "Question", "name": "Is there a contract?", "acceptedAnswer": { "@type": "Answer", "text": "No yearly contract. Plans are month to month." } },
-              { "@type": "Question", "name": "What if Pik gets something wrong?", "acceptedAnswer": { "@type": "Answer", "text": "You get an email after each call Pik takes, so you see who called and what they needed and can call back. Tell us what to change and we update what Pik knows." } }
-            ]
-          }
-        ]
-      }
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://piksup.com/#org",
+   "name": "Piksup",
+   "legalName": "Raboti DPK",
+   "url": "https://piksup.com/",
+   "logo": "https://piksup.com/wordmark.png",
+   "email": "hello@piksup.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "hello@piksup.com",
+    "availableLanguage": "English"
+   },
+   "founder": [
+    {
+     "@type": "Person",
+     "name": "Dean Dechev",
+     "jobTitle": "Co-founder",
+     "sameAs": "https://www.linkedin.com/in/dean-dechev/"
+    },
+    {
+     "@type": "Person",
+     "name": "Mariyan Dechev",
+     "jobTitle": "Co-founder, software architect and AI engineer",
+     "sameAs": "https://www.linkedin.com/in/mariyan-dechev-devops/"
+    }
+   ]
+  },
+  {
+   "@type": "Service",
+   "name": "Piksup AI answering service",
+   "serviceType": "AI answering service",
+   "alternateName": "AI receptionist",
+   "provider": {
+    "@id": "https://piksup.com/#org"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+   },
+   "description": "Pik answers in your business’s name when you can’t, and emails you what each caller needs. We build it from your website."
+  }
+ ]
+}
     </script>
-    <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="page.css" />
-    <script defer src="page.js"></script>
-    <script defer src="neighborhood.js"></script>
+    <script>try{var a=localStorage.getItem('piksup-audience');if(['owners','companies','partners'].indexOf(a)>-1)document.documentElement.dataset.saved=a}catch(e){}</script>
+    <noscript><style>#request{display:none}</style></noscript>
+    <link rel="preload" href="./geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./page.css" />
+    <script defer src="./page.js"></script>
+    <script defer src="./neighborhood.js"></script>
   </head>
-  <body id="top">
+  <body id="top" data-aud="">
     <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7" /></symbol>
       <symbol id="handset" viewBox="0 0 24 24">
@@ -92,216 +100,47 @@
       </symbol>
     </svg>
     <a href="#main" class="skip">Skip to content</a>
-    <header class="wrap site-head">
-      <a href="#top" class="logo"><img alt="Piksup home" width="910" height="286" src="wordmark.png" /></a>
-      <nav aria-label="Main" id="nav">
-        <a href="#how">How it works</a><a href="#questions">Questions</a><a href="#pricing">Pricing</a><a href="#partners">For call centers</a>
-      </nav>
-      <a class="btn small" href="#test">Get a test line <svg><use href="#arrow" /></svg></a>
-      <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a href="./" class="logo" data-home><img alt="Piksup home" width="910" height="286" src="./wordmark.png" /></a>
+        <nav class="switch" aria-label="Who it’s for"><a href="./owners/" data-aud="owners">Owners</a><a href="./companies/" data-aud="companies">Companies</a><a href="./partners/" data-aud="partners">Partners</a></nav>
+        <a class="btn small head-cta" href="#test">Get a test line <svg><use href="#arrow" /></svg></a>
+      </div>
     </header>
     <main id="main">
-      <div class="intro">
+      <div class="intro home-hero">
         <h1>An AI answering service<br />
-          for the calls your team can’t take.</h1>
-        <p class="sub">Pik is an AI receptionist for the calls your team can’t get to. It answers as your company, takes down what the caller needs and how to reach them, and emails you the details. We build it from your website. <span data-fill="testLine">You pay nothing until you’ve heard Pik answer on your own test line.</span></p>
-        <div class="actions">
-          <a href="#test" class="btn primary">Get my test line <svg><use href="#arrow" /></svg></a>
-          <a href="#demo" class="btn outline" data-tel><svg><use href="#handset" /></svg>Call Pik</a>
+          for the calls you can’t take.</h1>
+        <p class="sub">Pik answers in your business’s name when nobody can pick up, and emails you the details.</p>
+        <h2 class="pick-title" id="pick-title">Who should Pik answer for?</h2>
+        <div class="aud-cards" role="group" aria-labelledby="pick-title">
+          <a class="aud-card" href="./owners/" data-aud="owners">
+            <canvas class="vignette" data-kind="owners" aria-hidden="true"></canvas>
+            <span class="aud-body"><strong>I run the business</strong><span class="aud-out">Just you or a small crew.</span></span><svg><use href="#arrow" /></svg>
+          </a>
+          <a class="aud-card" href="./companies/" data-aud="companies">
+            <canvas class="vignette" data-kind="companies" aria-hidden="true"></canvas>
+            <span class="aud-body"><strong>We’re a busy company</strong><span class="aud-out">Several staff or locations.</span></span><svg><use href="#arrow" /></svg>
+          </a>
+          <a class="aud-card" href="./partners/" data-aud="partners">
+            <canvas class="vignette" data-kind="partners" aria-hidden="true"></canvas>
+            <span class="aud-body"><strong>We run a call center or agency</strong><span class="aud-out">You serve clients under your own brand.</span></span><svg><use href="#arrow" /></svg>
+          </a>
         </div>
-        <p class="terms">For HVAC and plumbing companies, hotels and inns, and dealer groups. Month to month, and you keep your numbers.</p>
       </div>
-      <section class="story wrap" aria-labelledby="how-title" id="how" tabindex="-1">
-        <h2 class="vh" id="how-title">How Pik handles a call your team misses</h2>
-        <div class="stage" data-beat="1">
-          <div class="scene">
-            <canvas aria-hidden="true" class="art night"></canvas><canvas aria-hidden="true" class="art morning"></canvas>
-            <div class="scene-tag"><svg class="moon"><use href="#moon" /></svg><svg class="sun"><use href="#day" /></svg><span>Example call</span></div>
-            <div class="phone">
-              <div class="screen" role="group" aria-label="Example business phone">
-                <div class="status" aria-hidden="true">
-                  <span class="time">7:40</span>
-                  <svg class="lock" viewBox="0 0 20 24">
-                    <rect x="3" y="10" width="14" height="11" rx="2" fill="currentColor" />
-                    <path d="M6 10V7a4 4 0 1 1 8 0v3" />
-                  </svg>
-                  <span class="island"></span>
-                  <svg class="network" viewBox="0 0 77 15" fill="currentColor" stroke="none">
-                    <rect x="0" y="9" width="3.7" height="5" rx=".8" />
-                    <rect x="5" y="6.5" width="3.7" height="7.5" rx=".8" />
-                    <rect x="10" y="4" width="3.7" height="10" rx=".8" />
-                    <rect x="15" y="1" width="3.7" height="13" rx=".8" />
-                    <path
-                      d="M24 5q9-9 18 0l-2 2q-7-7-14 0zm3.3 3.4q5.7-5.7 11.4 0l-2 2q-3.7-3.7-7.4 0zm3.4 3.3q2.3-2.3 4.6 0L33 14.1z"
-                    />
-                    <rect
-                      x="48"
-                      y="1.5"
-                      width="25"
-                      height="12"
-                      rx="3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      opacity=".7"
-                    />
-                    <rect x="50" y="3.5" width="21" height="8" rx="2" />
-                    <path d="M75 5q4 2.5 0 5Z" />
-                  </svg>
-                </div>
-                <div class="incoming moment">
-                  <canvas class="wallpaper" aria-hidden="true"></canvas>
-                  <div class="date">Tuesday, January 12</div>
-                  <div class="clock">7:40</div>
-                  <div class="banner">
-                    <div class="avatar"><svg viewBox="0 0 32 32">
-                        <circle cx="16" cy="11" r="7" />
-                        <path d="M3 32a13 13 0 0 1 26 0" /></svg></div>
-                    <div><small>Incoming call</small><strong>Columbus, OH</strong></div>
-                    <button class="pick" aria-label="See Pik answer the example call"><svg><use href="#handset" /></svg></button>
-                  </div>
-                </div>
-                <div class="live moment">
-                  <div class="call-top"><span><svg><use href="#handset" /></svg>Columbus, OH</span><small class="ex">Example call</small><span class="elapsed">00:05</span></div>
-                  <div class="lines">
-                    <p><b>Pik</b>Thanks for calling Riverside Plumbing. I’m Pik, an AI assistant, and this call is
-                      recorded. How can I help?</p>
-                    <div class="exchange">
-                      <p class="caller"><b>Caller</b>Our water heater stopped working, no hot water. Can someone come
-                        take a look?</p>
-                      <p><b>Pik</b>Sure. Can I get your name, address and a number to call you back?</p>
-                      <p class="caller"><b>Caller</b>Jamie Miller, 18 Oak Lane. This number is fine.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="email moment">
-                  <div class="mail-top"><svg><use href="#envelope" /></svg>Inbox<small>Example email</small></div>
-                  <div class="sender"><strong>Pik</strong><small>Tuesday</small></div>
-                  <h3>No hot water</h3>
-                  <p>Jamie Miller, 18 Oak Lane, called at 7:40 p.m. The water heater stopped working.</p>
-                  <p>Jamie would like someone to come take a look.</p>
-                  <strong class="number"><svg><use href="#handset" /></svg>(614) 555-0143</strong>
-                </div>
-                <div class="dial moment">
-                  <div class="code"><b>*</b><b>7</b><b>1</b><span>(614) 555-0188</span></div>
-                  <small>Verizon example</small>
-                  <div class="keys" aria-hidden="true">
-                    <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>*</i><i>0</i><i>#</i>
-                  </div>
-                  <span class="dialcall"><svg><use href="#handset" /></svg></span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="caption">
-            <div class="beats" aria-live="polite">
-              <article><h3>7:40 p.m. The office is closed.</h3><p>Your team has gone home. A customer calls with no hot water. If it rings out, they call the next company they find.</p></article>
-              <article><h3>Pik answers as your company.</h3><p>It answers in your company’s name and says at the start of the call that it’s an AI assistant.</p></article>
-              <article><h3>It takes the details.</h3><p>Pik asks what happened, then takes the caller’s name, address and a number to call back.</p></article>
-              <article><h3>The message is in your inbox.</h3><p>When the call ends, Pik emails you who called, what they need and how to reach them. Read it on your phone tonight or at your desk in the morning.</p></article>
-              <article><h3>Keep your numbers.</h3><p>Set your lines to forward the calls nobody answers to Pik. On a Verizon mobile it’s *71. For other carriers and business phone systems, we email you the steps.</p></article>
-            </div>
-            <div class="controls" role="group" aria-label="Example scenes">
-              <button type="button" class="back round" aria-label="Previous scene"><svg><use href="#arrow" /></svg></button>
-              <div class="progress">
-                <button type="button" aria-label="Incoming call"></button><button type="button" aria-label="Pik answers"></button><button type="button" aria-label="Conversation"></button><button type="button" aria-label="Email summary"></button><button type="button" aria-label="Call forwarding"></button>
-              </div>
-              <button type="button" class="next round" aria-label="Next scene"><svg><use href="#arrow" /></svg></button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="actions after-story">
-        <a href="#test" class="btn primary">Get my test line <svg><use href="#arrow" /></svg></a>
-        <a href="#demo" class="btn outline" data-tel><svg><use href="#handset" /></svg>Call Pik</a>
-      </div>
-      <section class="inner calls" aria-labelledby="calls-title">
-        <div class="calls-head">
-          <h2 id="calls-title">When the lines are busy or the office is closed</h2>
-          <p>Pik is an AI receptionist for the moments nobody on your team is free.</p>
-        </div>
-        <ul>
-          <li><strong>HVAC and plumbing</strong><span class="when">Monday, 8:10 a.m., every line busy</span><q>Our furnace won’t turn on. Can someone come out today?</q></li>
-          <li><strong>Hotels and inns</strong><span class="when">10:15 p.m., front desk on another call</span><q>Do you take dogs? And can someone call me about a room for Friday?</q></li>
-          <li><strong>Dealer service departments</strong><span class="when">Saturday, 4:30 p.m., service desk closed</span><q>My check engine light came on. Can I bring the car in Monday?</q></li>
-        </ul>
-        <p class="calls-end">Pik answers what your website already tells customers, like whether you take pets. Everything else comes to you by email: who called, what they need and how to reach them.</p>
-      </section>
-      <section class="inner demo" id="demo">
+      <div id="aud"></div>
+      <section class="inner test-sec" id="test">
         <div>
-          <h2>Call Pik yourself.</h2>
-          <p>Call the demo line like a customer would. Pik answers for a sample company. Your test line
-            answers as yours.</p>
-        </div>
-        <a class="demo-number" href="#demo" data-tel><svg><use href="#handset" /></svg><span class="tbd" data-fill="demoNumber">[Demo number]</span></a>
-      </section>
-      <section class="inner faq" id="questions">
-        <h2>Questions we hear</h2>
-        <dl>
-          <div><dt>Will it sound like a robot?</dt><dd>Pik is an AI, and it says so at the start of every call. Call the demo line and judge the voice yourself.</dd></div>
-          <div><dt>How does it know our business?</dt><dd>We build Pik from your website: your services and whatever else your pages tell customers. Then you call your test line and ask it what your customers ask.</dd></div>
-          <div><dt>What about urgent calls?</dt><dd>Pik takes the caller’s details and emails you when the call ends. With email alerts on, the message shows up on your phone. Pik doesn’t transfer calls or send text alerts today.</dd></div>
-          <div><dt>Do we keep our phone numbers?</dt><dd>Yes. Your lines forward the calls nobody answers to Pik. On most mobiles that’s a short carrier code, and business phone systems have a forwarding setting. We email you the steps for yours, and you can turn it off the same way.</dd></div>
-          <div><dt>What happens to our callers’ information?</dt><dd>Calls and transcripts are stored on our servers in Germany. Recordings are kept for 30 days unless you choose a different period, from 1 day to 2 years. Speech and AI processing use providers in the US and the EU. You can get a copy of your data or have your account deleted.</dd></div>
-          <div><dt>Is there a contract?</dt><dd>No yearly contract. Plans are month to month.</dd></div>
-          <div><dt>What does it cost?</dt><dd>Plans start at <span class="tbd" data-fill="fromPrice">[Price]</span> a month, depending on when you want Pik to answer, plus a one-time setup fee of <span class="tbd" data-fill="setupFee">[Setup fee]</span>. <span data-fill="testLine">You pay nothing until you’ve heard Pik answer on your own test line.</span></dd></div>
-          <div><dt>What if Pik gets something wrong?</dt><dd>You get an email after each call Pik takes, so you see who called and what they needed and can call back. Tell us what to change and we update what Pik knows.</dd></div>
-        </dl>
-        <div class="actions faq-cta">
-          <a href="#test" class="btn primary">Get my test line <svg><use href="#arrow" /></svg></a>
-          <span>Or email <a href="mailto:hello@piksup.com">hello@piksup.com</a></span>
-        </div>
-      </section>
-      <section class="inner about" id="about">
-        <div class="about-head">
-          <h2>Who’s behind Piksup</h2>
-          <p>Piksup is made by Raboti DPK, a small company in Sofia, Bulgaria. We already run AI phone
-            assistants for businesses in Bulgaria, including hotels, and Piksup brings that service to US
-            companies. The name is short for “picks up”, as in picking up the phone.</p>
-          <p class="reach">Write to us at <a href="mailto:hello@piksup.com">hello@piksup.com</a>. We answer the next business day.</p>
-        </div>
-        <ul class="founders">
-            <li><img src="assets/founders/dean-dechev-v2.webp" alt="Dean Dechev" width="720" height="720" loading="lazy" />
-              <div><strong>Dean Dechev</strong><span class="role">Co-founder, product</span>
-                <p>About eight years building online businesses and digital products. Dean shapes how Pik talks to your callers and what it asks them.</p>
-                <a href="https://www.linkedin.com/in/dean-dechev/">LinkedIn</a></div></li>
-            <li><img src="assets/founders/mariyan-dechev-v2.webp" alt="Mariyan Dechev" width="720" height="720" loading="lazy" />
-              <div><strong>Mariyan Dechev</strong><span class="role">Co-founder, software architect and AI engineer</span>
-                <p>More than ten years building software, cloud systems and business automation. AWS Certified Solutions Architect (Associate). Mariyan runs the technology behind Pik.</p>
-                <a href="https://www.linkedin.com/in/mariyan-dechev-devops/">LinkedIn</a></div></li>
-        </ul>
-      </section>
-      <div class="inner offer">
-        <section id="pricing">
-          <h2>When should<br />Pik answer?</h2>
-          <p>Pick the hours you want covered. All plans are month to month.</p>
-          <dl class="plans">
-            <div data-plan="0"><dt>During business hours<small>Calls your team doesn’t pick up while you’re open</small></dt><dd><span class="tbd" data-fill="price">[Price]</span> <small>/ month</small><small class="mins"><span class="tbd" data-fill="minutes">[Minutes]</span> included</small></dd></div>
-            <div data-plan="1"><dt>After hours<small>Evenings, nights and weekends, while you’re closed</small></dt><dd><span class="tbd" data-fill="price">[Price]</span> <small>/ month</small><small class="mins"><span class="tbd" data-fill="minutes">[Minutes]</span> included</small></dd></div>
-            <div data-plan="2"><dt>Around the clock<small>Day and night, when nobody on your team picks up</small></dt><dd><span class="tbd" data-fill="price">[Price]</span> <small>/ month</small><small class="mins"><span class="tbd" data-fill="minutes">[Minutes]</span> included</small></dd></div>
-          </dl>
-        </section>
-        <section id="test">
           <h2>Get your own test line</h2>
-          <p>We build Pik from your website and email you a number to call. There’s nothing to install.
-            <span data-fill="testLine">You pay nothing until you’ve heard Pik answer on your own test line.</span></p>
+          <p>We build Pik from your website and email you a number to call. There’s nothing to install. <span data-fill="testLine">You pay nothing until you’ve heard Pik answer on your own test line.</span></p>
           <p class="how">Your test line stays live for <span data-fill="testLineDays">7</span> days.<span class="limit" hidden> We build a limited number of test lines each week.</span></p>
+        </div>
+        <div class="form-card">
           <form id="request" novalidate>
-            <label>Business website<input
-                name="website"
-                required
-                type="text"
-                inputmode="url"
-                autocomplete="url"
-                autocapitalize="off"
-                spellcheck="false"
-                placeholder="yourcompany.com"
-                pattern="(https?://)?([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,63}(/\S*)?"
-                title="Enter your website, for example yourcompany.com"
-            /></label>
-            <label>Your name<input name="name" required autocomplete="name" placeholder="Full name" pattern=".*\S.*" maxlength="120"
-            /></label>
-            <label>Work email<input name="email" required type="email" autocomplete="email" placeholder="you@yourcompany.com" maxlength="200"
-            /></label>
+            <label>Business website<input name="website" required type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false"
+                placeholder="yourcompany.com" pattern="(https?://)?([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,63}(/\S*)?" title="Enter your website, for example yourcompany.com" /></label>
+            <label>Your name<input name="name" required autocomplete="name" placeholder="Full name" pattern=".*\S.*" maxlength="120" /></label>
+            <label>Work email<input name="email" required type="email" autocomplete="email" placeholder="you@yourcompany.com" maxlength="200" /></label>
             <button class="btn primary">Build my test line <svg><use href="#arrow" /></svg></button>
             <small>We reply from hello@piksup.com and use your details only for your test line.</small>
           </form>
@@ -318,24 +157,11 @@
             <div role="status"></div>
           </div>
           <noscript>To request a test line, email hello@piksup.com with your website and name.</noscript>
-        </section>
-      </div>
-      <section class="inner partners" id="partners" aria-labelledby="partners-title">
-        <div class="partners-head">
-          <h2 id="partners-title">For call centers and agencies</h2>
-          <p>Offer AI answering to your clients under your own brand. You keep the client and set the price, and we build and run the AI behind it.</p>
-          <a class="btn outline" href="mailto:hello@piksup.com?subject=White%20label">Talk to us <svg><use href="#arrow" /></svg></a>
-          <small>hello@piksup.com</small>
         </div>
-        <ul>
-          <li><strong>Branding</strong><span>Each client account carries your logo and colors, and emails to your clients go out in your agency’s name.</span></li>
-          <li><strong>Pricing</strong><span>You set the per-minute price for each client and see your margin.</span></li>
-          <li><strong>Billing</strong><span>Calls are paid from your agency balance, and you invoice your clients yourself.</span></li>
-        </ul>
       </section>
     </main>
     <footer class="inner">
-      <a class="logo" href="#top"><img alt="Piksup" src="wordmark.png" width="910" height="286" /></a>
+      <a class="logo" href="./" data-home><img alt="Piksup" src="./wordmark.png" width="910" height="286" /></a>
       <span>Piksup is operated by Raboti DPK, Sofia, Bulgaria</span><span class="tbd" data-fill="address">[US postal address]</span>
       <a href="mailto:hello@piksup.com">hello@piksup.com</a>
       <a href="#top">Back to top <svg><use href="#arrow" /></svg></a>
