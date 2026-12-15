@@ -6,7 +6,7 @@ const SITE = {
   // Setup is charged only after the test line (Dean 15.12), so this holds.
   testLine: 'You pay nothing until you’ve heard Pik answer on your own test line.',
   testLineDays: '7', // how long a test line stays live
-  showWeeklyLimit: false, // "We build a limited number of test lines each week": only switch on once it is true
+  showWeeklyLimit: false, // "We build a limited number of test lines each week": only switch on once it is true; rebuild after a change
   // Prices approved by Dean 15.12 16:05 (operations/vdiga/us-expansion/PRICING-US-2026-12-15.md §7).
   // After a change here, run `python3 tools/build.py` so the static pages carry the same numbers.
   owners: {
@@ -75,8 +75,6 @@ const SITE = {
     });
     if (SITE.demoTel) $$('[data-tel]', root).forEach((a) => (a.href = 'tel:' + SITE.demoTel));
     $$('[data-show="freeCredit"]', root).forEach((el) => (el.hidden = !SITE.partners.showFreeCredit));
-    const limit = $('.test-sec .limit');
-    if (limit) limit.hidden = !SITE.showWeeklyLimit;
   }
 
   // The scroll story: one per panel. Returns a teardown so a swapped-in panel starts clean.
