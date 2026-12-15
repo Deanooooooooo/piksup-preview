@@ -2666,3 +2666,16 @@ body:not(.chosen) footer {
     margin-inline: auto;
   }
 }
+.seg-hero p.credit {
+  margin: 10px auto 0;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--blue);
+  letter-spacing: -0.01em;
+}
+.partners-head p.credit {
+  margin: -10px 0 22px;
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--blue);
+}
