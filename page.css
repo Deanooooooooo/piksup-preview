@@ -602,27 +602,20 @@ p {
   justify-content: space-between;
   gap: 24px;
 }
-.beats h2 {
-  font-family: ui-rounded, 'Arial Rounded MT Bold', Geist, sans-serif;
-  font-weight: 840;
-  letter-spacing: -0.035em;
-  font-size: 30px;
+.beats h3 {
+  font:
+    600 27px/1.15 Geist,
+    sans-serif;
+  letter-spacing: -0.045em;
   color: #222427;
   flex: none;
-}
-.beats span {
-  color: #ff5a1f;
+  width: 290px;
+  text-wrap: balance;
 }
 .beats article {
   align-items: center;
   display: flex;
   gap: 28px;
-}
-.beats article:nth-child(n + 4) h2 {
-  font:
-    600 27px/1.15 Geist,
-    sans-serif;
-  letter-spacing: -0.045em;
 }
 .beats p {
   max-width: 590px;
@@ -884,7 +877,7 @@ footer svg {
 }
 .calls li {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr;
+  grid-template-columns: 1fr 1.3fr 2fr;
   gap: 24px;
   align-items: baseline;
   padding: 20px 0;
@@ -1001,6 +994,9 @@ footer svg {
     align-items: flex-start;
     flex-direction: column;
     gap: 6px;
+  }
+  .beats h3 {
+    width: auto;
   }
   .intro {
     padding-top: 45px;
@@ -1149,7 +1145,7 @@ footer svg {
     margin: 14px 0 22px;
   }
   .about h2 {
-    margin-bottom: 20px;
+    margin-bottom: 0;
   }
   #test {
     margin: 52px -8px 0;
@@ -1225,9 +1221,8 @@ footer svg {
     font-size: 12px;
     padding: 6px 10px;
   }
-  .beats h2,
-  .beats article:nth-child(n + 4) h2 {
-    font-size: 25px;
+  .beats h3 {
+    font-size: 23px;
   }
   .beats {
     min-height: 103px;
@@ -1432,4 +1427,280 @@ html:not(.ready) .site-head nav {
 }
 html:not(.ready) :is(.menu, .site-head .btn, form) {
   display: none;
+}
+/* v2: placeholders, extra CTAs, trust, plans, form result, partners, short phones */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A value Dean or Felix still owes: set in page.js SITE, shown as a neat dashed chip until then */
+.tbd {
+  display: inline-block;
+  border: 1px dashed #9aa1b1;
+  border-radius: 8px;
+  padding: 0 0.4em;
+  color: #5b6272;
+  background: #f7f8fa;
+  font-weight: inherit;
+  line-height: 1.35;
+}
+.demo-number .tbd {
+  padding: 0.1em 0.45em;
+}
+.after-story {
+  margin-top: 34px;
+}
+.faq-cta {
+  justify-content: flex-start;
+  gap: 22px;
+  margin-top: 38px;
+}
+.faq-cta span {
+  color: var(--gray);
+  font-size: 16px;
+}
+.faq-cta span a,
+.result p a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.about {
+  margin-top: 56px;
+}
+.about-head p {
+  margin-top: 18px;
+}
+.founders {
+  list-style: none;
+  margin: 0;
+  align-self: start;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.founders li {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.founders img {
+  width: 92px;
+  height: 92px;
+  flex: none;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #f1f3f6;
+}
+.founders strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 560;
+}
+.founders .role {
+  display: block;
+  font-size: 15px;
+  color: var(--gray);
+  margin-top: 1px;
+}
+.about .founders p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 8px 0 6px;
+}
+.founders a,
+.reach a {
+  color: var(--blue);
+  font-size: 15px;
+}
+.about p.reach {
+  font-size: 16px;
+}
+.plans > div {
+  align-items: flex-start;
+  gap: 18px;
+}
+.plans dt small {
+  display: block;
+  font-size: 15px;
+  margin-top: 3px;
+  max-width: 260px;
+}
+.plans dd {
+  text-align: right;
+  white-space: nowrap;
+}
+.plans .mins {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.result h3 {
+  font-size: 22px;
+  font-weight: 580;
+  letter-spacing: -0.035em;
+}
+.result:focus {
+  outline: none;
+}
+#test .result p {
+  margin: 10px 0 20px;
+  font-size: 17px;
+}
+.result .btn {
+  width: 100%;
+  margin-bottom: 18px;
+}
+.copy,
+.edit {
+  font-weight: 550;
+  font-size: 15px;
+}
+.copy:hover {
+  color: var(--blue);
+}
+.result [role='status'] {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.partners {
+  border-top: 1px solid var(--line);
+  padding: 96px 0;
+  display: grid;
+  grid-template-columns: 1fr 1.07fr;
+  gap: 10%;
+}
+.partners h2 {
+  font-size: clamp(32px, 3vw, 42px);
+}
+.partners-head p {
+  font-size: 18px;
+  line-height: 1.53;
+  letter-spacing: -0.018em;
+  margin: 14px 0 26px;
+  text-wrap: pretty;
+}
+.partners-head .btn {
+  display: inline-flex;
+}
+.partners-head small {
+  display: block;
+  margin-top: 10px;
+  color: var(--gray);
+  font-size: 14px;
+}
+.partners ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  align-self: start;
+}
+.partners li {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.partners li strong {
+  font-weight: 560;
+}
+.partners li span {
+  color: var(--gray);
+}
+footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .after-story {
+    margin-top: 26px;
+  }
+  .faq-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .about {
+    margin-top: 30px;
+  }
+  .founders {
+    margin-top: 30px;
+  }
+  .founders img {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+  }
+  .founders li {
+    gap: 16px;
+  }
+  .plans dt small {
+    font-size: 14px;
+  }
+  .partners {
+    display: block;
+    padding: 52px 0;
+  }
+  .partners-head p {
+    font-size: 17px;
+  }
+  .partners ul {
+    margin-top: 34px;
+  }
+  .partners li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 16px 0;
+    font-size: 16px;
+  }
+  .partners li strong {
+    font-size: 17px;
+  }
+}
+/* Short phones (iPhone SE/mini with browser bars): keep the whole stage inside the viewport so it pins */
+@media (max-width: 760px) and (max-height: 720px) {
+  .scene {
+    height: clamp(270px, calc(100vh - 222px), 375px);
+    height: clamp(270px, calc(100svh - 222px), 375px);
+  }
+  .phone,
+  .ready .stage:not([data-beat='1']) .phone {
+    font-size: min(7.6px, 1.95vw, calc((100vh - 222px) / 46));
+    font-size: min(7.6px, 1.95vw, calc((100svh - 222px) / 46));
+  }
+  .caption {
+    padding-top: 14px;
+    gap: 6px;
+  }
+  .beats {
+    min-height: 96px;
+  }
+  .beats h3 {
+    font-size: 21px;
+  }
+  .beats p {
+    font-size: 15px;
+    line-height: 1.38;
+  }
+}
+
+.call-top .ex {
+  display: none;
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+@media (max-width: 760px) {
+  .call-top .ex {
+    display: block;
+  }
 }

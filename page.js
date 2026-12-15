@@ -1,5 +1,40 @@
+// Values Dean or Felix still owe. Fill them here and every slot on the page follows; an empty
+// value keeps the visible [placeholder] from index.html. testLine is the one home of the test-line promise.
+const SITE = {
+  demoNumber: '', // shown, e.g. '(614) 555-0100'
+  demoTel: '', // dialed by every "Call Pik" link, e.g. '+16145550100'
+  // Setup is charged only after the test line (Dean 15.12), so this holds.
+  testLine: 'You pay nothing until you’ve heard Pik answer on your own test line.',
+  testLineDays: '7', // how long a test line stays live
+  showWeeklyLimit: false, // "We build a limited number of test lines each week": only switch on once it is true
+  fromPrice: '', // cheapest plan, e.g. '$199'
+  setupFee: '', // one-time, charged after the test, e.g. '$497'
+  plans: [
+    { price: '', minutes: '' }, // During business hours, e.g. '$199', '300 minutes'
+    { price: '', minutes: '' }, // After hours
+    { price: '', minutes: '' }, // Around the clock
+  ],
+  address: '', // US postal address for the footer
+  leadEndpoint: '/api/lead',
+  email: 'hello@piksup.com',
+};
+
 (() => {
   const $ = (sel) => document.querySelector(sel);
+  const fill = (el, value) => {
+    if (!value) return;
+    el.classList.remove('tbd');
+    el.textContent = value;
+  };
+  document.querySelectorAll('[data-fill]').forEach((el) => {
+    const key = el.dataset.fill;
+    if (key === 'price' || key === 'minutes') {
+      fill(el, SITE.plans[el.closest('[data-plan]').dataset.plan][key]);
+    } else fill(el, SITE[key]);
+  });
+  $('#test .limit').hidden = !SITE.showWeeklyLimit;
+  if (SITE.demoTel)
+    document.querySelectorAll('[data-tel]').forEach((a) => (a.href = 'tel:' + SITE.demoTel));
   const story = $('.story'),
     stage = $('.stage'),
     menu = $('.menu');
@@ -128,26 +163,63 @@
       menu.focus();
     }
   });
+  // The request goes to our own endpoint. Only a reply that says it was delivered counts as sent;
+  // anything else (the static preview has no /api, the endpoint is not wired to mail yet, offline)
+  // hands the visitor a written email to hello@piksup.com instead.
   const form = $('#request'),
+    sent = $('#sent'),
     draft = $('#draft'),
-    request = $('textarea');
-  form.onsubmit = (e) => {
+    request = $('#draft textarea'),
+    button = form.querySelector('button');
+  const reveal = (el) => {
+    form.hidden = true;
+    el.hidden = false;
+    el.focus({ preventScroll: true });
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) el.scrollIntoView({ block: 'center' });
+  };
+  form.onsubmit = async (e) => {
     e.preventDefault();
-    const [site, name, email] = [...form.querySelectorAll('input')].map((i) => i.value.trim());
+    const bad = [...form.elements].find((i) => i.matches('input') && !i.checkValidity());
+    if (bad) {
+      bad.reportValidity();
+      return;
+    }
+    const lead = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
+    button.disabled = true;
+    let delivered = false;
+    try {
+      const res = await fetch(SITE.leadEndpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...lead, page: location.href }),
+        signal: AbortSignal.timeout?.(8000),
+      });
+      delivered = res.ok && (await res.json()).delivered === true;
+    } catch {}
+    button.disabled = false;
+    if (delivered) {
+      $('#sent p').textContent =
+        'We’ll build your test line from ' + lead.website + ' and email the number to ' + lead.email + '.';
+      reveal(sent);
+      return;
+    }
     request.value =
       'Hi Piksup team,\n\nPlease build a test line for ' +
-      site +
+      lead.website +
       ' and send the number to ' +
-      email +
+      lead.email +
       '.\n\nThanks,\n' +
-      name;
-    location.href = 'mailto:hello@piksup.com?subject=' + encodeURIComponent('Test line for ' + site) + '&body=' + encodeURIComponent(request.value);
-    form.hidden = true;
-    draft.hidden = false;
+      lead.name;
+    $('#draft .mail').href =
+      'mailto:' +
+      SITE.email +
+      '?subject=' +
+      encodeURIComponent('Test line for ' + lead.website) +
+      '&body=' +
+      encodeURIComponent(request.value);
     $('#draft [role=status]').textContent = '';
-    request.focus();
-    if (draft.getBoundingClientRect().bottom > innerHeight || draft.getBoundingClientRect().top < 0)
-      draft.scrollIntoView({ block: 'center' });
+    reveal(draft);
   };
   $('.edit').onclick = () => {
     draft.hidden = true;
@@ -164,7 +236,7 @@
       ok = document.execCommand?.('copy');
     }
     $('#draft [role=status]').textContent = ok
-      ? 'Copied. Paste it into an email to hello@piksup.com.'
+      ? 'Copied. Paste it into an email to ' + SITE.email + '.'
       : 'Select and copy the message above.';
   };
 })();
