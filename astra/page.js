@@ -84,7 +84,10 @@ const SITE = {
       $('.estimate small').textContent =
         count === 1 ? 'a month for your first location' : 'a month for ' + count + ' locations';
       $('#pricing [data-fill="companies.minutes"]').textContent = minutes;
-      $('#sample-total').textContent = 'Setup · $' + setup;
+      const calls = $('#calls-est');
+      if (calls) calls.textContent = 'about ' + number(Math.round(Number(minutes.replace(/,/g, '')) / 25) * 10) + ' calls';
+      $('#sample-total').textContent =
+        'Setup for ' + (count === 1 ? '1 location' : count + ' locations') + ': $' + setup;
     };
     minus.onclick = () => estimate(-1);
     plus.onclick = () => estimate(1);
