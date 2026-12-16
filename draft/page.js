@@ -47,6 +47,7 @@ const SITE = {
     leadRetention: '12 months', // Dean 16.12 08:29; monthly cleanup deletes them
     prospectRetention: '12 months from our last contact', // how long we keep business contacts we email (Dean)
     accountRetention: '90 days for account data; billing records for 10 years, as Bulgarian accounting law requires', // how long account and billing records stay after an account closes (Dean; Bulgarian accounting law may set a minimum)
+    serverLocation: '', // where Piksup's own platform servers are (Felix: separate US-server copy of app.vdiga.bg / app.stemvo, Dean 16.12)
     backupDays: '', // how long deleted data can remain in backups (Felix)
     recordingDays: '30', // default for call recordings (facts-platform.CURRENT.md; Felix to confirm for app.vdiga.bg)
     contentDays: '180', // default for transcripts, summaries and call details: 180 in facts-platform.CURRENT.md (Stemvo engine); Felix to confirm for app.vdiga.bg, then fill
