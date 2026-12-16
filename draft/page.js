@@ -37,7 +37,7 @@ const SITE = {
     freeCreditMinutes: '40',
     buildFee: '$297', // we build a client assistant, one-time
   },
-  address: '', // US postal address for the footer
+  address: '8B Yordan Badev St., fl. 1, apt. 17, 1700 Sofia, Bulgaria', // Sofia until US cold email starts, then the US mailbox (us-expansion/BEFORE-FIRST-COLD-EMAIL.md)
   // Privacy policy (/privacy/, docs/legal/). Empty = a dashed placeholder on the page until the owner fills it.
   // After a change here, run `python3 tools/build.py`.
   legal: {
