@@ -1,8 +1,21 @@
 (() => {
   const header = document.querySelector('.site-header');
-  const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 0);
+  const capsule = header.querySelector('.header-inner');
+  const sky = document.querySelector('.sky');
+  const updateHeader = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 0);
+    if (!sky) return;
+    // The pinned sky gives way to text and then the street. The bright
+    // controls below the street are outside the sky, even in night mode.
+    const box = sky.getBoundingClientRect();
+    const probe = capsule.getBoundingClientRect();
+    const middle = probe.top + probe.height / 2;
+    header.classList.toggle('over-sky', box.top >= 0);
+    capsule.classList.toggle('on-dark', box.top <= middle && box.bottom >= middle);
+  };
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('resize', updateHeader);
 
   const menu = document.querySelector('.menu');
   document.addEventListener('click', (e) => {
@@ -14,21 +27,6 @@
       menu.querySelector('summary').focus();
     }
   });
-
-  // Dark glass while the night sky or street is under the capsule.
-  const capsule = header.querySelector('.header-inner');
-  const darkZones = [...document.querySelectorAll('.journey, .sky')];
-  const updateGlass = () => {
-    const probe = capsule.getBoundingClientRect();
-    const middle = probe.top + probe.height / 2;
-    capsule.classList.toggle('on-dark', darkZones.some((zone) => {
-      const box = zone.getBoundingClientRect();
-      return box.top <= middle && box.bottom >= middle;
-    }));
-  };
-  updateGlass();
-  window.addEventListener('scroll', updateGlass, { passive: true });
-  window.addEventListener('resize', updateGlass);
 
   // WebKit and Firefox can parse a URL without applying an SVG backdrop.
   const map = document.getElementById('nav-map');

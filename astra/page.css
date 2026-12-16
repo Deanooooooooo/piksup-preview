@@ -128,7 +128,8 @@ svg {
   background: none;
   border: 0;
   pointer-events: none;
-  --glass-shadow: 0 12px 12px 2px #0000001a, 0 2px 4px #0000000f;
+  --glass-edge: 0 0 0 0.65px rgb(6 15 32 / 26%);
+  --glass-shadow: var(--glass-edge), 0 2px 4px #07132617, 0 8px 20px -5px #07132626;
 }
 .header-inner {
   position: relative;
@@ -141,37 +142,41 @@ svg {
   border-radius: 30px;
   border: 0;
   color: var(--ink);
-  --glass-top: #ffffff24;
-  --glass-base: #ffffff4d;
-  box-shadow: 0 12px 30px -8px #0b183a33, 0 2px 6px #0b183a14;
+  box-shadow: var(--glass-shadow);
   transform: translateY(20px);
   gap: clamp(34px, 4vw, 70px);
+
+  /* Compress the luminance range on busy backgrounds without losing hue. */
+  --radius: 30px;
+  --finish: saturate(175%) contrast(68%) brightness(1.2);
+  --veil: linear-gradient(rgb(255 255 255 / 27%), rgb(255 255 255 / 34%));
+  --opaque: rgb(251 252 253 / 98%);
+  --glints:
+    inset 1px 1px 0.4px #fff,
+    inset -1px -1px 0.4px #ffffffe6,
+    inset 2px 2px 3px #ffffff70,
+    inset -2px -2px 3px #ffffff40,
+    inset 0 -3px 4px #0a16254a;
 }
-.site-header:not(.over-sky) .header-inner {
-  --glass-top: #ffffff61;
-  --glass-base: #ffffff8c;
+.over-sky .header-inner {
+  --finish: saturate(150%) brightness(1.01);
+  --veil: linear-gradient(rgb(255 255 255 / 19%), rgb(255 255 255 / 9%));
 }
-/* Night over the sky or street: dark glass, light ink (menu.js sets .on-dark). */
 .night .header-inner.on-dark {
-  --glass-top: #0a133040;
-  --glass-base: #0a13306b;
-  color: #fff;
+  color: white;
+  --finish: saturate(155%) brightness(58%);
+  --veil: linear-gradient(rgb(0 0 0 / 27%), rgb(0 0 0 / 33%));
+  --opaque: rgb(20 23 30 / 98%);
+}
+.night .over-sky .header-inner.on-dark {
+  --finish: saturate(125%) contrast(92%) brightness(1.05);
+  --veil: linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 4%));
 }
 .night .on-dark .logo img {
-  filter: url(#wordmark-ink) invert(1);
+  filter: url(#wordmark-ink) invert(1) brightness(1.2);
 }
-.night .on-dark nav a:hover {
-  color: #fff;
-}
-.night .on-dark .menu nav {
-  color: var(--ink);
-}
-.night .on-dark .menu nav a:hover {
-  color: var(--ink);
-}
-/* Liquid glass in two layers: a clear, lightly frosted body that fades out at
-   the rim, and a thin edge band with a sharper, brighter backdrop, so the
-   scene behind shifts where the glass curves. Both sit behind the content. */
+/* Let the more sharply focused band show through at the perimeter.
+   The two radial masks meet the straight section at the cap centers. */
 .header-inner::before,
 .header-inner::after {
   content: '';
@@ -182,52 +187,63 @@ svg {
   pointer-events: none;
 }
 .header-inner::before {
-  --fade-x: linear-gradient(90deg, transparent 3px, #000 4px, #000 calc(100% - 4px), transparent calc(100% - 3px));
-  --fade-y: linear-gradient(transparent 2px, #000 3px, #000 calc(100% - 3px), transparent calc(100% - 2px));
-  background: linear-gradient(var(--glass-top), var(--glass-base));
-  -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.04);
-  backdrop-filter: blur(12px) saturate(190%) brightness(1.04);
-  -webkit-mask: var(--fade-x), var(--fade-y);
-  -webkit-mask-composite: source-in;
-  mask: var(--fade-x), var(--fade-y);
-  mask-composite: intersect;
+  --cap: #000 calc(var(--radius) - 6px), #0009 calc(var(--radius) - 3px), transparent var(--radius);
+  --middle: linear-gradient(transparent, #0009 3px, #000 6px, #000 calc(100% - 6px), #0009 calc(100% - 3px), transparent);
+  --focus: radial-gradient(circle at right, var(--cap)) left / var(--radius) 100% no-repeat,
+    var(--middle) center / calc(100% - 2 * var(--radius)) 100% no-repeat,
+    radial-gradient(circle at left, var(--cap)) right / var(--radius) 100% no-repeat;
+  background: var(--veil);
+  -webkit-backdrop-filter: blur(14px) var(--finish);
+  backdrop-filter: blur(14px) var(--finish);
+  -webkit-mask: var(--focus);
+  mask: var(--focus);
 }
 .header-inner::after {
-  --band-x: linear-gradient(90deg, #000 4px, transparent 22px, transparent calc(100% - 22px), #000 calc(100% - 4px));
-  --band-y: linear-gradient(#000 3px, transparent 14px, transparent calc(100% - 14px), #000 calc(100% - 3px));
-  background: linear-gradient(115deg, #ffffff8c 0%, #ffffff1a 22%, #ffffff00 45%, #ffffff00 60%, #ffffff33 82%, #ffffff80 100%) 0 0 / 160% 100%;
-  -webkit-backdrop-filter: blur(3px) saturate(220%) brightness(1.08);
-  backdrop-filter: blur(3px) saturate(220%) brightness(1.08);
-  box-shadow:
-    inset 1.5px 1.5px 1px -0.5px #fffffff2,
-    inset -1.5px -1.5px 1px -0.5px #ffffffb8,
-    inset 0 0 0 0.5px #ffffff73,
-    inset 0 -6px 12px -6px #1b2c5426,
-    inset 0 0 16px #ffffff40;
-  -webkit-mask: var(--band-x), var(--band-y);
-  mask: var(--band-x), var(--band-y);
+  /* A second, sharper backdrop is visible through the fade above. */
+  z-index: -2;
+  -webkit-backdrop-filter: blur(2.5px) brightness(1.02);
+  backdrop-filter: blur(2.5px) brightness(1.02);
+  background: linear-gradient(120deg, #ffffff47, transparent 54px, transparent calc(100% - 54px), #ffffff47) 0 0 / calc(100% + 16px) 100%;
+  box-shadow: var(--glints);
 }
-/* Chromium: the SVG lens bends the scene at the rim, so the body takes the
-   whole capsule and the band keeps only its light. */
+/* Chromium displaces the sharper copy along the capsule's surface normal. */
 .header-inner.lens::before {
-  background: linear-gradient(#ffffff14, var(--glass-top) 12%, var(--glass-base) 88%, #ffffff29);
-  -webkit-backdrop-filter: saturate(180%) url(#nav-lens);
-  backdrop-filter: saturate(180%) url(#nav-lens);
-  -webkit-mask: none;
+  backdrop-filter: url(#nav-lens) var(--finish);
   mask: none;
+  box-shadow: var(--glints);
 }
 .header-inner.lens::after {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  box-shadow: none;
+}
+@media (prefers-contrast: more) {
+  .site-header {
+    --glass-edge: 0 0 0 1.5px currentColor;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header-inner {
+    background: var(--opaque);
+  }
+  .site-header .menu nav {
+    background: white;
+  }
 }
 @media (prefers-reduced-transparency: reduce) {
   .site-header .header-inner::before,
-  .site-header .header-inner::after {
-    background: white;
+  .site-header .menu nav {
+    background: var(--opaque);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     -webkit-mask: none;
     mask: none;
+  }
+  .site-header .menu nav {
+    background: rgb(255 255 255 / 98%);
+  }
+  .site-header .menu nav::before,
+  .site-header .menu nav::after,
+  .site-header .header-inner::after {
+    display: none;
   }
 }
 .is-scrolled .header-inner {
@@ -237,17 +253,13 @@ svg {
   filter: url(#wordmark-ink);
 }
 .head nav a:hover {
-  color: var(--ink);
+  color: inherit;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .header-inner {
     transition: transform 0.16s ease-out;
-  }
-  .header-inner::before,
-  .header-inner::after {
-    transition: background 0.18s ease-out;
   }
   @supports (animation-timeline: scroll()) {
     .header-inner::after {
@@ -1366,6 +1378,7 @@ footer small {
   }
   .header-inner {
     width: calc(100% - 32px);
+    --radius: 28px;
     min-height: 56px;
     padding: 6px 7px 6px 16px;
     transform: translateY(8px);
@@ -1406,12 +1419,38 @@ footer small {
     right: 0;
     max-height: calc(100dvh - 92px);
     overflow: auto;
-    background: white;
+    color: var(--ink);
+    background: rgb(255 255 255 / 68%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
     display: grid;
     gap: 0;
     border-radius: 24px;
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--glass-shadow), var(--glints);
     padding: 10px 20px;
+  }
+  /* Two sibling layers keep type diffused where Chromium clips the blur.
+     Use the single scrolling surface above for short viewports. */
+  @media (min-height: 360px) {
+    .lens .menu nav {
+      isolation: isolate;
+      backdrop-filter: none;
+      box-shadow: var(--glass-shadow);
+    }
+    .lens .menu nav::before,
+    .lens .menu nav::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      backdrop-filter: blur(5px);
+    }
+    .lens .menu nav::after {
+      backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: var(--glints);
+    }
   }
   .menu a {
     font-size: 17px;
