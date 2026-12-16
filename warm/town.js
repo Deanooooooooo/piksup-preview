@@ -6,22 +6,22 @@ import * as T from './vendor/three.module.min.js';
 // eleven steps also supply the lighter tops and darker sides of each box.
 const inks = [
   [
-    '#30343b', '#404954', '#515c68', '#66727e', '#828b91', '#a5aba9',
-    '#c6beb1', '#d9d2c4', '#e9e3d7', '#f8f4e9', '#fffef9',
-    '#f7e8b8', '#f3dfa2', // 11–12 window glass and lights
-    '#657969', '#809381', '#99aa93', '#b4c1ab', '#cdd5c4', // 13–17 foliage
-    '#c9cfbf', '#dbded0', '#e9e8dd', // 18–20 distant hills
-    '#bdb9b2', '#b1aa9f', '#426abb', '#f3dfa2', '#495562', // road, shade, van, lights, signs
-    '#89979c', '#b3bfc0', // unlit glass and reflections
+    '#2e3a52', '#3d4963', '#4e5a73', '#616d85', '#7a859b', '#96a0b3',
+    '#b3bbca', '#c9d0dc', '#dce1ea', '#edf0f5', '#f9fafc',
+    '#e6ebf2', '#eef1f6', // 11–12 window glass and lights
+    '#a3adbf', '#b4bdcc', '#c4ccd8', '#d3d9e2', '#e0e4eb', // 13–17 foliage
+    '#e9ebee', '#eceef0', '#f0f0f0', // 18–20 distant hills
+    '#d3d9e2', '#c6cdd8', '#5e6a82', '#eef1f6', '#2e3a52', // road, shade, van, lights, signs
+    '#8f9bb0', '#b3bbca', // unlit glass and reflections
   ],
   [
-    '#111723', '#1b2331', '#2a3342', '#384454', '#4b5663', '#5a6470',
-    '#736f6d', '#888581', '#a29e96', '#bbb7ae', '#e1ded4',
-    '#fff0bd', '#f3d994',
-    '#213633', '#344942', '#455e52', '#586e63', '#667e71',
-    '#313d51', '#38455c', '#44516a',
-    '#514f50', '#3e3d42', '#3356a5', '#e9d39b', '#283342',
-    '#303c4d', '#435263',
+    '#0b1222', '#121b2e', '#1a243a', '#232e46', '#2d3953', '#384561',
+    '#46536f', '#56637e', '#69768f', '#8590a6', '#a9b2c3',
+    '#c9d1de', '#dde3ec',
+    '#1a2539', '#202c42', '#27344b', '#2e3c55', '#36455f',
+    '#18233d', '#1b2742', '#1f2b47',
+    '#283149', '#20283c', '#3a4762', '#dde3ec', '#0e1628',
+    '#2b3650', '#3a4660',
   ],
 ];
 const spacing = 562;
@@ -271,19 +271,7 @@ export function makeTown(canvas, night) {
     }
     for (let i = -4; i < 10; i++) {
       root = spacing * i;
-      for (let j = 0; j < 10; j++) {
-        const x = -255 + j * 56,
-          h = 40 + rand() * 105,
-          z = -920 + rand() * 320;
-        box(7, x, -50, z, 78, h + 50, 70, 6, 6);
-        if (j % 2) gable(x, h, z + 1, 78, 32, 70, 7, 5);
-        for (let k = -1; k <= 1; k++)
-          for (let m = 0; m < 3; m++)
-            face((k + m) % 3 === 0 ? 24 : 5, x + k * 23, h - m * 28 - 21, z + 2, 11, 14);
-      }
-      for (let j = 0; j < 20; j++) pine(-280 + j * 29, -470 + rand() * 60, 80 + rand() * 140, 15);
       if (i === 0 || i === 5) tower(-635, -410);
-      for (let j = 0; j < 12; j++) pine(-280 + j * 50, -260 + rand() * 55, 68 + rand() * 155, 14);
       finish();
     }
     root = 0;
@@ -696,9 +684,7 @@ export function makeTown(canvas, night) {
     seed = (index + 6) * 53;
     const k = (index + 6) % 6;
     shadow(-28, 27, 389, 132, 6);
-    pole(-245, -170);
-    if (k !== 5) tree(-244, -24, 145 + rand() * 65);
-    pine(250, -70, 160 + rand() * 89);
+    if (k !== 5) tree(-244, -24, 118 + rand() * 30);
     shrub(-251, 74, 57);
     if (k === 0 || k === 4) shrub(221, 17, 61);
     [heating, plumbing, inn, salon, office, house][k]();
