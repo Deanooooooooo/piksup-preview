@@ -7,7 +7,7 @@
 :root {
   --ink: #161b26;
   --gray: #5b6271;
-  --blue: #2456e9;
+  --blue: #122f5e;
   --lime: #a6d62e;
   --card-shadow: 0 24px 48px -24px #1619262e;
   --edge: clamp(22px, 5vw, 82px);
@@ -322,14 +322,14 @@ svg {
 .nav-primary .btn {
   background: var(--blue);
   color: white;
-  box-shadow: inset 0 1px 0 #ffffff47, inset 0 -1px 0 #0000001f, 0 10px 20px -10px #2456e9cc;
+  box-shadow: inset 0 1px 0 #ffffff47, inset 0 -1px 0 #0000001f, 0 10px 20px -12px #122f5ecc;
 }
 .nav-primary .btn {
-  box-shadow: inset 0 1px 0 #ffffff40, 0 6px 14px -6px #2456e9aa;
+  box-shadow: inset 0 1px 0 #ffffff40, 0 6px 14px -7px #122f5eaa;
 }
 .intro .btn:hover,
 .nav-primary .btn:hover {
-  background: #1d49ce;
+  background: #1a3c74;
 }
 .night .site-header:not(.nav-primary) .on-dark .btn {
   background: rgb(255 255 255 / 8%);
@@ -2198,4 +2198,19 @@ html:not(.js) .journey[data-start='4'] .cottage {
 }
 .night .on-dark .logo {
   color: #fff;
+}
+.intro .btn svg,
+.nav-primary .btn svg {
+  color: var(--lime);
+  stroke: var(--lime);
+}
+/* Night: lift the navy fill so it doesn't sink into the night sky. */
+.night .intro .btn,
+.night .nav-primary .btn {
+  background: #2a4b8d;
+  box-shadow: inset 0 0 0 1px #ffffff2e, inset 0 1px 0 #ffffff40, 0 10px 22px -12px #000000aa;
+}
+.night .intro .btn:hover,
+.night .nav-primary .btn:hover {
+  background: #33569c;
 }
