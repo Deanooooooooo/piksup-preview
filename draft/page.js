@@ -38,6 +38,23 @@ const SITE = {
     buildFee: '$297', // we build a client assistant, one-time
   },
   address: '', // US postal address for the footer
+  // Privacy policy (/privacy/, docs/legal/). Empty = a dashed placeholder on the page until the owner fills it.
+  // After a change here, run `python3 tools/build.py`.
+  legal: {
+    postal: '', // Raboti DPK's postal address in Sofia (Dean)
+    effective: '', // date the policy goes live, e.g. 'January 5, 2027' (Dean, on publication)
+    subprocessors: '', // named providers with country, e.g. 'Hetzner (Germany), ...' (Felix, for app.vdiga.bg)
+    leadRetention: '', // how long we keep test-line requests and emails from people who don't become customers (Dean)
+    prospectRetention: '', // how long we keep business contacts we email (Dean)
+    accountRetention: '', // how long account and billing records stay after an account closes (Dean; Bulgarian accounting law may set a minimum)
+    backupDays: '', // how long deleted data can remain in backups (Felix)
+    recordingDays: '30', // default for call recordings (facts-platform.CURRENT.md; Felix to confirm for app.vdiga.bg)
+    contentDays: '', // default for transcripts, summaries and call details: 180 in facts-platform.CURRENT.md (Stemvo engine); Felix to confirm for app.vdiga.bg, then fill
+    // The three lines below are statements Felix must confirm on app.vdiga.bg before they go on the page.
+    recordingNotice: '', // e.g. 'For US numbers, the recording notice is always on.'
+    noVoiceprints: '', // e.g. 'We don’t create voiceprints or use anyone’s voice to identify them.'
+    noTraining: '', // e.g. 'We don’t use call recordings or transcripts to train AI models, and our providers don’t either.'
+  },
   leadEndpoint: 'api/lead', // relative to the site root, so it also works under a preview subpath
   email: 'hello@piksup.com',
 };
