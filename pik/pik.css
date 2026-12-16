@@ -101,8 +101,14 @@
   color: #b6c2ec;
 }
 .pk .lines > p {
-  font-size: 2em;
+  font-size: 1.8em;
   letter-spacing: -0.02em;
+}
+.ready .pk [data-beat='3'] .lines p {
+  font-size: 1.62em;
+}
+.ready .pk [data-beat='3'] .exchange p:nth-child(3) {
+  display: none;
 }
 .ready .pk [data-beat='2'] .screen,
 .ready .pk [data-beat='2'] .status {
@@ -227,7 +233,7 @@
 }
 .slip dt {
   flex: none;
-  width: 44px;
+  width: 52px;
 }
 .slip dd {
   font-size: 15px;
@@ -405,7 +411,7 @@
   font-size: clamp(32px, 3vw, 42px);
 }
 .pk-forward .pk-panel {
-  height: 470px;
+  height: 590px;
 }
 .pk-device {
   position: absolute;
@@ -636,7 +642,7 @@
     border-radius: 19px;
   }
   .pk-forward .pk-panel {
-    height: 430px;
+    height: 540px;
   }
   .pk-device {
     transform: translateX(-50%) scale(0.92);
