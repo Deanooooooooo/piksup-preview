@@ -347,7 +347,7 @@
   border-bottom: 1px solid var(--line);
 }
 .pk-inbox-top strong {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 640;
   letter-spacing: -0.04em;
 }
@@ -445,10 +445,13 @@
   font-weight: 640;
   color: var(--ink);
 }
-/* In small labels the apostrophe is set heavier so it still reads as Pik's orange. */
+/* In small labels the apostrophe is set heavier and a touch larger so it still reads as Pik's orange. */
 .pk-inbox-top .ap,
 .pk-device .ap {
   font-weight: 900;
+  font-size: 1.3em;
+  line-height: 0;
+  vertical-align: -0.06em;
 }
 .pk-device .keys {
   grid-template-columns: repeat(3, 52px);
@@ -488,7 +491,7 @@
   overflow: hidden;
   background: #2f48a3;
   border: 0;
-  padding: 26px 26px 150px;
+  padding: 26px 26px 190px;
 }
 .form-card > :not(canvas, noscript) {
   background: #fff;
@@ -708,10 +711,9 @@
 }
 
 /* Without JavaScript: the story reads as a list and the slip sits under the phone. */
+/* One orange per scene without JS too: the stacked phone keeps the live-call pill, not the orange screen. */
 html:not(.ready) .pk .answered {
-  color: var(--ink);
-  background: var(--pik);
-  padding: 3em 2em;
+  display: none;
 }
 html:not(.ready) .pk .slip {
   margin: 18px auto;
