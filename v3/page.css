@@ -2194,10 +2194,13 @@ html:not(.js) .journey[data-start='4'] .cottage {
   fill: var(--lime);
 }
 .logo {
-  color: var(--ink);
+  color: var(--blue);
 }
 .night .on-dark .logo {
-  color: #fff;
+  color: var(--lime);
+}
+.night .on-dark .logo .mark .tick {
+  fill: #fff;
 }
 .intro .btn svg,
 .nav-primary .btn svg {
