@@ -44,12 +44,12 @@ const SITE = {
     postal: '8B Yordan Badev St., fl. 1, apt. 17, 1700 Sofia, Bulgaria', // registered address, same as vdiga.bg/raboti.bg legal pages
     effective: '', // date the policy goes live, e.g. 'January 5, 2027' (Dean, on publication)
     subprocessors: '', // named providers with country, e.g. 'Hetzner (Germany), ...' (Felix, for app.vdiga.bg)
-    leadRetention: '', // how long we keep test-line requests and emails from people who don't become customers (Dean)
-    prospectRetention: '', // how long we keep business contacts we email (Dean)
-    accountRetention: '', // how long account and billing records stay after an account closes (Dean; Bulgarian accounting law may set a minimum)
+    leadRetention: '12 months', // Dean 16.12 08:29; monthly cleanup deletes them
+    prospectRetention: '12 months from our last contact', // how long we keep business contacts we email (Dean)
+    accountRetention: '90 days for account data; billing records for 10 years, as Bulgarian accounting law requires', // how long account and billing records stay after an account closes (Dean; Bulgarian accounting law may set a minimum)
     backupDays: '', // how long deleted data can remain in backups (Felix)
     recordingDays: '30', // default for call recordings (facts-platform.CURRENT.md; Felix to confirm for app.vdiga.bg)
-    contentDays: '', // default for transcripts, summaries and call details: 180 in facts-platform.CURRENT.md (Stemvo engine); Felix to confirm for app.vdiga.bg, then fill
+    contentDays: '180', // default for transcripts, summaries and call details: 180 in facts-platform.CURRENT.md (Stemvo engine); Felix to confirm for app.vdiga.bg, then fill
     // The three lines below are statements Felix must confirm on app.vdiga.bg before they go on the page.
     recordingNotice: '', // e.g. 'For US numbers, the recording notice is always on.'
     noVoiceprints: '', // e.g. 'We don’t create voiceprints or use anyone’s voice to identify them.'
