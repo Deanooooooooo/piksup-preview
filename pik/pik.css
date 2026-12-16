@@ -1,0 +1,738 @@
+/* Pik visual system (Dean 16.12). Pik is the orange light: in every scene exactly one orange
+   thing, and it is what Pik is doing. Orange is never a button, link or icon; buttons stay blue. */
+:root {
+  --pik: #ff5a1f;
+  --night: #172667;
+  --day: #d6eaff;
+  --slip: #fbfaf6;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+.ap {
+  color: var(--pik);
+}
+/* Buttons stay blue, the header one included. */
+.site-head .head-cta {
+  background: var(--blue);
+  color: #fff;
+}
+.site-head .head-cta:hover {
+  background: #173ad0;
+  color: #fff;
+}
+.aud-card .vignette {
+  background: var(--night);
+}
+.aud-card[data-aud='partners'] .vignette {
+  background: var(--day);
+}
+/* Lit windows on the other pages' night scenes: cream, not warm yellow. */
+.lines b {
+  color: #f4efdf;
+}
+
+/* ---------- The story: Pik's up. / Picks up. / Pik, 'sup! / Pik's notes ---------- */
+.pk .scene {
+  background: #2f48a3;
+}
+.pk .art.pik {
+  opacity: 0;
+}
+.pk .stage.awake[data-beat='1'] .art.pik {
+  opacity: 1;
+}
+.pk .when {
+  font:
+    500 12.5px/1.3 var(--mono),
+    monospace;
+  letter-spacing: 0.01em;
+  color: #6a7080;
+  text-transform: uppercase;
+}
+.pk .beats article {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.9fr) 1.1fr;
+  grid-template-areas: 'when text' 'head text';
+  align-items: center;
+  column-gap: 40px;
+  row-gap: 4px;
+}
+.pk .beats .when {
+  grid-area: when;
+  align-self: end;
+}
+.pk .beats h3 {
+  grid-area: head;
+  align-self: start;
+  width: auto;
+  font-size: clamp(36px, 3.3vw, 52px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+.pk .beats article > p:last-child {
+  grid-area: text;
+}
+.ready .pk .stage .beats article {
+  display: none;
+}
+.ready .pk [data-beat='1'] .beats article:nth-child(1),
+.ready .pk [data-beat='2'] .beats article:nth-child(2),
+.ready .pk [data-beat='3'] .beats article:nth-child(3),
+.ready .pk [data-beat='4'] .beats article:nth-child(4) {
+  display: grid;
+}
+.pk .caption {
+  min-height: 160px;
+}
+/* Phone states */
+.ready .pk [data-beat='2'] .live {
+  display: none;
+}
+.ready .pk [data-beat='2'] .answered,
+.ready .pk [data-beat='4'] .live {
+  display: block;
+}
+.pk [data-beat='3'] .lines > p {
+  display: block;
+}
+.pk .lines b,
+.pk .lines p:not(.caller) b {
+  color: #b6c2ec;
+}
+.pk .lines > p {
+  font-size: 2em;
+  letter-spacing: -0.02em;
+}
+.ready .pk [data-beat='2'] .screen,
+.ready .pk [data-beat='2'] .status {
+  background: var(--pik);
+  color: var(--ink);
+}
+.answered {
+  text-align: center;
+  padding: 9em 2em 0;
+}
+.answered small,
+.answered strong,
+.answered .elapsed {
+  display: block;
+}
+.answered small {
+  font-size: 2em;
+  font-weight: 560;
+}
+.answered strong {
+  font-size: 4.3em;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  font-weight: 650;
+  margin: 0.25em 0;
+}
+.answered .elapsed {
+  font-size: 2em;
+  font-variant-numeric: tabular-nums;
+}
+.pk .call-top {
+  gap: 0.6em;
+}
+.pk .call-top .on-call {
+  background: var(--pik);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 0.22em 0.75em 0.22em 0.6em;
+  font-weight: 650;
+}
+.pk .call-top > span:nth-child(2) {
+  margin-right: auto;
+}
+/* Beat 4: the call is over, the phone drops away and the slip arrives. */
+.ready .pk [data-beat='4'] .phone {
+  top: 100%;
+  opacity: 0;
+}
+.ready .pk [data-beat='4'] .on-call {
+  background: #b6c2ec;
+}
+.ready .pk [data-beat='4'] .scene-tag {
+  display: none;
+}
+
+/* The phone-message slip: Pik's notes, the per-call email */
+.slip {
+  background: var(--slip);
+  color: var(--ink);
+  border: 1px solid #ded9cc;
+  border-radius: 8px;
+  padding: 20px 22px 18px;
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  width: min(430px, calc(100% - 32px));
+  text-align: left;
+}
+.ready .pk .slip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%) rotate(-1.2deg);
+  visibility: hidden;
+  opacity: 0;
+}
+.ready .pk [data-beat='4'] .slip {
+  visibility: visible;
+  opacity: 1;
+}
+.slip-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+.slip-top strong {
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.slip small,
+.slip dt,
+.slip .msg span,
+.slip .taken span {
+  font:
+    500 11px/1.3 var(--mono),
+    monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6a7080;
+}
+.slip dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+  margin: 4px 0 0;
+}
+.slip dl > div {
+  grid-column: span 2;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0 5px;
+  border-bottom: 1px solid #ddd8cb;
+}
+.slip dl > div.half {
+  grid-column: span 1;
+}
+.slip dt {
+  flex: none;
+  width: 44px;
+}
+.slip dd {
+  font-size: 15px;
+  font-weight: 520;
+}
+.slip .ticks {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 11px 0 0;
+  padding: 0;
+  font-size: 14px;
+}
+.slip .ticks li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.slip .ticks li::before {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.slip .msg {
+  color: var(--ink);
+  margin-top: 11px;
+  font-size: 15px;
+}
+.slip .msg span,
+.slip .taken span {
+  display: block;
+  margin-bottom: 2px;
+}
+.slip .taken {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.slip .taken span {
+  margin: 0;
+}
+
+/* ---------- Sections below: a scene + one real artefact ---------- */
+.pk-calls,
+.pk-split {
+  border-top: 1px solid var(--line);
+}
+.pk-calls {
+  margin-top: 92px;
+  padding: 80px 0 72px;
+}
+.pk-head {
+  max-width: 760px;
+}
+.pk-head p,
+.pk-text p,
+.pk-end {
+  font-size: 18px;
+  line-height: 1.53;
+  margin-top: 14px;
+  text-wrap: pretty;
+}
+.pk-end {
+  max-width: 820px;
+  margin-top: 26px;
+}
+.pk-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--day);
+}
+.pk-panel.night {
+  background: #2f48a3;
+}
+.panel-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.pk-calls .pk-panel {
+  margin-top: 34px;
+  padding: 40px 40px 190px;
+}
+.pk-inbox {
+  background: #fff;
+  border: 1px solid #d9dfeb;
+  border-radius: 16px;
+  max-width: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.pk-inbox-top,
+.pk-number {
+  display: flex;
+  align-items: center;
+}
+.pk-inbox-top {
+  justify-content: space-between;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.pk-inbox-top strong {
+  font-size: 22px;
+  font-weight: 640;
+  letter-spacing: -0.04em;
+}
+.pk-inbox-top small {
+  font:
+    500 11.5px/1.3 var(--mono),
+    monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6a7080;
+}
+.pk-inbox ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pk-inbox li {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  grid-template-areas: 'who q' 'when q';
+  column-gap: 24px;
+  padding: 15px 22px;
+}
+.pk-inbox li + li {
+  border-top: 1px solid var(--line);
+}
+.pk-inbox strong {
+  grid-area: who;
+  font-weight: 600;
+  font-size: 16px;
+}
+.pk-inbox .when {
+  grid-area: when;
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.35;
+}
+.pk-inbox q {
+  grid-area: q;
+  font-size: 16.5px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.pk-split {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 7%;
+  align-items: center;
+  padding: 80px 0;
+}
+.pk-split.flip > .pk-panel {
+  order: -1;
+}
+.pk-split h2 {
+  font-size: clamp(32px, 3vw, 42px);
+}
+.pk-forward .pk-panel {
+  height: 470px;
+}
+.pk-device {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  transform: translateX(-50%);
+  width: 290px;
+  height: 520px;
+  padding: 30px 22px;
+  background: #fff;
+  color: var(--ink);
+  border: 8px solid #0b0c12;
+  border-radius: 40px;
+  text-align: center;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+.pk-device .code {
+  font-size: 25px;
+  letter-spacing: -0.03em;
+}
+.pk-device .code span {
+  margin-left: 0.2em;
+}
+.pk-device small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #5b6272;
+}
+.pk-device small b {
+  font-size: 17px;
+  font-weight: 640;
+  color: var(--ink);
+}
+/* In small labels the apostrophe is set heavier so it still reads as Pik's orange. */
+.pk-inbox-top .ap,
+.pk-device .ap {
+  font-weight: 900;
+}
+.pk-device .keys {
+  grid-template-columns: repeat(3, 52px);
+  gap: 9px 22px;
+  margin: 20px auto 14px;
+}
+.pk-device .keys i {
+  font-size: 22px;
+}
+.pk-device .dialcall {
+  width: 54px;
+  height: 54px;
+}
+.pk-demo .pk-panel {
+  height: 380px;
+}
+.pk-number {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  gap: 12px;
+  padding: 12px 22px 12px 18px;
+  background: #fff;
+  border-radius: 99px;
+  font-size: clamp(22px, 2vw, 30px);
+}
+.pk-number:hover {
+  color: var(--blue);
+}
+
+/* The test-line form sits on the street at night, Pik's window lit: the page ends where it began. */
+.form-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #2f48a3;
+  border: 0;
+  padding: 26px 26px 150px;
+}
+.form-card > :not(canvas, noscript) {
+  background: #fff;
+  border-radius: 16px;
+  padding: clamp(20px, 2.4vw, 30px);
+}
+.form-card noscript {
+  display: block;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pk .art.pik {
+    transition: opacity 0.6s ease 0.25s;
+  }
+  .ready .pk .slip {
+    transition:
+      opacity 0.45s ease,
+      transform 0.55s cubic-bezier(0.22, 0.7, 0.25, 1),
+      visibility 0s 0.45s;
+    transform: translate(-50%, -38%) rotate(-3deg);
+  }
+  .ready .pk [data-beat='4'] .slip {
+    transition:
+      opacity 0.45s ease,
+      transform 0.55s cubic-bezier(0.22, 0.7, 0.25, 1);
+    transform: translate(-50%, -48%) rotate(-1.2deg);
+  }
+  .ready .pk .moving .phone {
+    transition:
+      top 0.55s cubic-bezier(0.22, 0.7, 0.25, 1),
+      opacity 0.4s ease;
+  }
+  .moving .screen {
+    transition: background-color 0.35s ease;
+  }
+  .pk-device.seen .code b,
+  .pk-device.seen .code span {
+    animation: pk-in 0.3s backwards;
+  }
+  .pk-device.seen .code b:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  .pk-device.seen .code b:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+  .pk-device.seen .code span {
+    animation-delay: 0.8s;
+  }
+  .pk-device.seen .keys i:is(:nth-child(10), :nth-child(7), :nth-child(1)) {
+    animation: pk-press 0.3s backwards;
+  }
+  .pk-device.seen .keys i:nth-child(7) {
+    animation-delay: 0.25s;
+  }
+  .pk-device.seen .keys i:nth-child(1) {
+    animation-delay: 0.5s;
+  }
+  @keyframes pk-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes pk-press {
+    50% {
+      background: #c9d6ff;
+      color: #1547bd;
+    }
+  }
+}
+
+@media (max-width: 1020px) {
+  .pk .beats article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .ready .pk [data-beat='1'] .beats article:nth-child(1),
+  .ready .pk [data-beat='2'] .beats article:nth-child(2),
+  .ready .pk [data-beat='3'] .beats article:nth-child(3),
+  .ready .pk [data-beat='4'] .beats article:nth-child(4) {
+    display: flex;
+  }
+  .pk .beats h3 {
+    font-size: clamp(32px, 5vw, 40px);
+  }
+  .pk .beats .when {
+    align-self: flex-start;
+  }
+  .pk-split {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .pk-split.flip > .pk-panel {
+    order: 0;
+  }
+}
+@media (max-width: 760px) {
+  .pk .caption {
+    min-height: 0;
+  }
+  .pk .beats h3 {
+    font-size: 32px;
+  }
+  .pk-calls {
+    margin-top: 55px;
+    padding: 46px 0 40px;
+  }
+  .pk-split {
+    padding: 46px 0;
+  }
+  .pk-head p,
+  .pk-text p,
+  .pk-end {
+    font-size: 17px;
+  }
+  .pk-calls .pk-panel {
+    margin: 24px -8px 0;
+    padding: 14px 14px 150px;
+    border-radius: 19px;
+  }
+  .pk-inbox li {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'who' 'when' 'q';
+    row-gap: 2px;
+    padding: 13px 16px;
+  }
+  .pk-inbox q {
+    margin-top: 4px;
+    font-size: 16px;
+  }
+  .pk-inbox-top {
+    padding: 13px 16px;
+  }
+  .pk-forward .pk-panel,
+  .pk-demo .pk-panel {
+    margin: 0 -8px;
+    border-radius: 19px;
+  }
+  .pk-forward .pk-panel {
+    height: 430px;
+  }
+  .pk-device {
+    transform: translateX(-50%) scale(0.92);
+    transform-origin: 50% 0;
+    top: 24px;
+  }
+  .pk-demo .pk-panel {
+    height: 300px;
+  }
+  .pk-number {
+    font-size: 22px;
+  }
+  .form-card {
+    padding: 14px 14px 130px;
+  }
+}
+@media (max-width: 540px) {
+  .pk .beats h3 {
+    font-size: 30px;
+  }
+  .slip {
+    font-size: 13.5px;
+    padding: 15px 16px 13px;
+  }
+  .slip-top strong {
+    font-size: 23px;
+  }
+  .slip dd,
+  .slip .msg {
+    font-size: 14px;
+  }
+  .slip dl > div {
+    padding: 5px 0 4px;
+  }
+  .slip .taken {
+    font-size: 19px;
+  }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .pk .beats h3 {
+    font-size: 26px;
+  }
+  .pk .when {
+    font-size: 11px;
+  }
+  .slip {
+    font-size: 12.5px;
+    padding: 11px 13px 10px;
+  }
+  .slip-top {
+    padding-bottom: 6px;
+  }
+  .slip-top strong {
+    font-size: 20px;
+  }
+  .slip dd,
+  .slip .msg {
+    font-size: 13px;
+  }
+  .slip dl > div {
+    padding: 3px 0 2px;
+  }
+  .slip .ticks,
+  .slip .msg {
+    margin-top: 6px;
+    font-size: 12.5px;
+  }
+  .slip .taken {
+    margin-top: 4px;
+    font-size: 17px;
+  }
+}
+
+/* Without JavaScript: the story reads as a list and the slip sits under the phone. */
+html:not(.ready) .pk .answered {
+  color: var(--ink);
+  background: var(--pik);
+  padding: 3em 2em;
+}
+html:not(.ready) .pk .slip {
+  margin: 18px auto;
+}
+html:not(.ready) .pk-device {
+  position: relative;
+  left: auto;
+  transform: none;
+  margin: 24px auto 0;
+  height: auto;
+}
+html:not(.ready) .pk-forward .pk-panel,
+html:not(.ready) .pk-demo .pk-panel {
+  height: auto;
+  padding: 20px;
+}
+html:not(.ready) .pk-calls .pk-panel {
+  padding-bottom: 14px;
+}
+html:not(.ready) .pk-number {
+  position: static;
+  transform: none;
+  display: inline-flex;
+}
