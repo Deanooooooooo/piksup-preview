@@ -15,8 +15,22 @@
     }
   });
 
-  // WebKit and Firefox can parse a URL without applying an SVG backdrop.
+  // Dark glass while the night sky or street is under the capsule.
   const capsule = header.querySelector('.header-inner');
+  const darkZones = [...document.querySelectorAll('.journey, .sky')];
+  const updateGlass = () => {
+    const probe = capsule.getBoundingClientRect();
+    const middle = probe.top + probe.height / 2;
+    capsule.classList.toggle('on-dark', darkZones.some((zone) => {
+      const box = zone.getBoundingClientRect();
+      return box.top <= middle && box.bottom >= middle;
+    }));
+  };
+  updateGlass();
+  window.addEventListener('scroll', updateGlass, { passive: true });
+  window.addEventListener('resize', updateGlass);
+
+  // WebKit and Firefox can parse a URL without applying an SVG backdrop.
   const map = document.getElementById('nav-map');
   if (!map || !navigator.userAgent.includes('Chrome/') || !window.ResizeObserver ||
       !CSS.supports('backdrop-filter', 'url(#nav-lens)')) return;

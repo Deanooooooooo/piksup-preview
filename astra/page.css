@@ -132,6 +132,7 @@ svg {
 }
 .header-inner {
   position: relative;
+  isolation: isolate;
   pointer-events: auto;
   width: min(1180px, 100% - 64px);
   margin: 0 auto;
@@ -140,46 +141,93 @@ svg {
   border-radius: 30px;
   border: 0;
   color: var(--ink);
-  --glass-top: #ffffff66;
-  --glass-base: #ffffffcc;
-  background: linear-gradient(var(--glass-top) 10%, var(--glass-base) 100%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
-  box-shadow:
-    inset 1px 2px 3px #ffffffad,
-    inset -1px -2px 4px #20386230,
-    var(--glass-shadow);
+  --glass-top: #ffffff24;
+  --glass-base: #ffffff4d;
+  box-shadow: 0 12px 30px -8px #0b183a33, 0 2px 6px #0b183a14;
   transform: translateY(20px);
   gap: clamp(34px, 4vw, 70px);
 }
-.night .header-inner,
 .site-header:not(.over-sky) .header-inner {
-  --glass-top: #ffffff9e;
-  --glass-base: #ffffffe6;
+  --glass-top: #ffffff61;
+  --glass-base: #ffffff8c;
 }
-.header-inner.lens {
-  /* Let the refracted strip show through at the two edges. */
-  background: linear-gradient(#ffffff26, var(--glass-top) 10%, var(--glass-base) 88%, #ffffff42);
+/* Night over the sky or street: dark glass, light ink (menu.js sets .on-dark). */
+.night .header-inner.on-dark {
+  --glass-top: #0a133040;
+  --glass-base: #0a13306b;
+  color: #fff;
+}
+.night .on-dark .logo img {
+  filter: url(#wordmark-ink) invert(1);
+}
+.night .on-dark nav a:hover {
+  color: #fff;
+}
+.night .on-dark .menu nav {
+  color: var(--ink);
+}
+.night .on-dark .menu nav a:hover {
+  color: var(--ink);
+}
+/* Liquid glass in two layers: a clear, lightly frosted body that fades out at
+   the rim, and a thin edge band with a sharper, brighter backdrop, so the
+   scene behind shifts where the glass curves. Both sit behind the content. */
+.header-inner::before,
+.header-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.header-inner::before {
+  --fade-x: linear-gradient(90deg, transparent 3px, #000 4px, #000 calc(100% - 4px), transparent calc(100% - 3px));
+  --fade-y: linear-gradient(transparent 2px, #000 3px, #000 calc(100% - 3px), transparent calc(100% - 2px));
+  background: linear-gradient(var(--glass-top), var(--glass-base));
+  -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.04);
+  backdrop-filter: blur(12px) saturate(190%) brightness(1.04);
+  -webkit-mask: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask: var(--fade-x), var(--fade-y);
+  mask-composite: intersect;
+}
+.header-inner::after {
+  --band-x: linear-gradient(90deg, #000 4px, transparent 22px, transparent calc(100% - 22px), #000 calc(100% - 4px));
+  --band-y: linear-gradient(#000 3px, transparent 14px, transparent calc(100% - 14px), #000 calc(100% - 3px));
+  background: linear-gradient(115deg, #ffffff8c 0%, #ffffff1a 22%, #ffffff00 45%, #ffffff00 60%, #ffffff33 82%, #ffffff80 100%) 0 0 / 160% 100%;
+  -webkit-backdrop-filter: blur(3px) saturate(220%) brightness(1.08);
+  backdrop-filter: blur(3px) saturate(220%) brightness(1.08);
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px #fffffff2,
+    inset -1.5px -1.5px 1px -0.5px #ffffffb8,
+    inset 0 0 0 0.5px #ffffff73,
+    inset 0 -6px 12px -6px #1b2c5426,
+    inset 0 0 16px #ffffff40;
+  -webkit-mask: var(--band-x), var(--band-y);
+  mask: var(--band-x), var(--band-y);
+}
+/* Chromium: the SVG lens bends the scene at the rim, so the body takes the
+   whole capsule and the band keeps only its light. */
+.header-inner.lens::before {
+  background: linear-gradient(#ffffff14, var(--glass-top) 12%, var(--glass-base) 88%, #ffffff29);
+  -webkit-backdrop-filter: saturate(180%) url(#nav-lens);
   backdrop-filter: saturate(180%) url(#nav-lens);
+  -webkit-mask: none;
+  mask: none;
 }
-@supports (mask-composite: exclude) {
-  .header-inner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    padding: 1px;
-    background: linear-gradient(160deg, white 8%, #ffffff52 50%, #ffffffeb 76%, #45567a4d);
-    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
-    mask-composite: exclude;
-  }
+.header-inner.lens::after {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 @media (prefers-reduced-transparency: reduce) {
-  .site-header .header-inner {
+  .site-header .header-inner::before,
+  .site-header .header-inner::after {
     background: white;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    -webkit-mask: none;
+    mask: none;
   }
 }
 .is-scrolled .header-inner {
@@ -195,11 +243,14 @@ svg {
 }
 @media (prefers-reduced-motion: no-preference) {
   .header-inner {
-    transition: background 0.18s ease-out, transform 0.16s ease-out;
+    transition: transform 0.16s ease-out;
+  }
+  .header-inner::before,
+  .header-inner::after {
+    transition: background 0.18s ease-out;
   }
   @supports (animation-timeline: scroll()) {
-    .header-inner::before {
-      background-size: 145% 100%;
+    .header-inner::after {
       animation: rim-light linear both;
       animation-timeline: scroll(root);
     }
