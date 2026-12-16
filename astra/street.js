@@ -11,6 +11,12 @@
   const examples = [...document.querySelectorAll('.story article')];
   const dots = [...document.querySelectorAll('.dots button')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  // The sky stays pinned throughout the tour. Strengthen the backdrop as
+  // the street starts to pass under the header, before the roofs reach it.
+  const header = $('header');
+  new IntersectionObserver(([entry]) => {
+    header.classList.toggle('over-sky', entry.intersectionRatio >= 0.6);
+  }, { threshold: 0.6 }).observe($('.sky'));
   const hourIsDark = () => new Date().getHours() >= 18 || new Date().getHours() < 6;
   let night = hourIsDark(),
     manual = false,
@@ -72,7 +78,7 @@
     star.className = 'star';
     const x = (n * 43.7) % 100,
       y = (n * n * 4.9) % 75;
-    if (x > 16 && x < 84 && y < 58) continue;
+    if (x > 16 && x < 84 && y < 65) continue;
     if (y > 58 || y < 8 || x < 4 || x > 96) star.classList.add('edge');
     star.style.cssText = 'left:' + x + '%;top:' + y + '%;--s:' + (1 + (n % 3)) + 'px';
     $('.weather').prepend(star);

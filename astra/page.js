@@ -63,37 +63,6 @@ const SITE = {
   const html = document.documentElement,
     body = document.body;
   const BASE = new URL(html.dataset.root || './', location.href).href;
-  // The estimate and the non-interactive examples in build.py share SITE.
-  const step = $('.stepper');
-  if (step) {
-    const [minus, plus] = step.querySelectorAll('button');
-    const config = SITE.companies;
-    const value = (k) => Number(config[k].replace(/[$,]/g, ''));
-    const number = (n) => n.toLocaleString('en-US');
-    let count = 1;
-    const estimate = (delta) => {
-      count += delta;
-      const total = (base, extra) => number(value(base) + (count - 1) * value(extra));
-      const monthly = total('price', 'extraPrice');
-      const minutes = total('minutes', 'extraMinutes');
-      const setup = total('setup', 'extraSetup');
-      minus.disabled = count <= 1;
-      plus.disabled = count >= parseInt(config.customAbove, 10);
-      $('output', step).textContent = count === 1 ? '1 location' : count + ' locations';
-      $('.estimate [data-fill]').textContent = '$' + monthly;
-      $('.estimate small').textContent =
-        count === 1 ? 'a month for your first location' : 'a month for ' + count + ' locations';
-      $('#pricing [data-fill="companies.minutes"]').textContent = minutes;
-      const calls = $('#calls-est');
-      if (calls) calls.textContent = 'about ' + number(Math.round(Number(minutes.replace(/,/g, '')) / 25) * 10) + ' calls';
-      $('#sample-total').textContent =
-        'Setup for ' + (count === 1 ? '1 location' : count + ' locations') + ': $' + setup;
-    };
-    minus.onclick = () => estimate(-1);
-    plus.onclick = () => estimate(1);
-    estimate(0);
-    step.hidden = false;
-  }
   if (!$('#request')) return;
   // The request goes to our own endpoint. Only a reply that says it was delivered counts as sent;
   // anything else (the static preview has no /api, the endpoint is not wired to mail yet, offline)
@@ -107,8 +76,14 @@ const SITE = {
     form.hidden = true;
     el.hidden = false;
     el.focus({ preventScroll: true });
+    const section = $('#test');
+    const headerHeight = $('header').offsetHeight;
+    if (el === sent && section.offsetHeight <= innerHeight - headerHeight) {
+      section.scrollIntoView();
+      return;
+    }
     const r = el.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight) el.scrollIntoView({ block: 'center' });
+    if (r.top < headerHeight || r.bottom > innerHeight) el.scrollIntoView({ block: 'center' });
   };
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -131,8 +106,8 @@ const SITE = {
     } catch {}
     button.disabled = false;
     if (delivered) {
-      $('#sent p').textContent =
-        'We’ll build your test line from ' + lead.website + ' and email the number to ' + lead.email + '.';
+      $('.website', sent).textContent = lead.website;
+      $('.email', sent).textContent = lead.email;
       show(sent);
       return;
     }

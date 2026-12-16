@@ -21,6 +21,13 @@
   </head>
   <body id="top">
     <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <!-- Convert the wordmark's white paper to alpha, keeping the #222427 ink. -->
+      <filter id="wordmark-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 0 .1333
+                               0 0 0 0 .1412
+                               0 0 0 0 .1529
+                              -1.154 0 0 1.154 0"/>
+      </filter>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7" /></symbol>
       <symbol id="handset" viewBox="0 0 24 24">
         <path
