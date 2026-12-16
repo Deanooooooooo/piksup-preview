@@ -41,7 +41,7 @@ const SITE = {
   // Privacy policy (/privacy/, docs/legal/). Empty = a dashed placeholder on the page until the owner fills it.
   // After a change here, run `python3 tools/build.py`.
   legal: {
-    postal: '', // Raboti DPK's postal address in Sofia (Dean)
+    postal: '8B Yordan Badev St., fl. 1, apt. 17, 1700 Sofia, Bulgaria', // registered address, same as vdiga.bg/raboti.bg legal pages
     effective: '', // date the policy goes live, e.g. 'January 5, 2027' (Dean, on publication)
     subprocessors: '', // named providers with country, e.g. 'Hetzner (Germany), ...' (Felix, for app.vdiga.bg)
     leadRetention: '', // how long we keep test-line requests and emails from people who don't become customers (Dean)
