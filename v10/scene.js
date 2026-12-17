@@ -1,7 +1,7 @@
 // Round 14: the call scene below the hero. The window rings, the call types out, then Pik's notes land.
 // Without JavaScript or with reduced motion, the finished call stays on the page as written.
 (() => {
-  const section = document.querySelector('.process');
+  const section = document.querySelector('.call-scene');
   const cta = document.querySelector('.night-cta');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (cta && !still && 'IntersectionObserver' in window) {

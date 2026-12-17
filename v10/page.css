@@ -2237,7 +2237,7 @@ html:not(.js) .journey[data-start='4'] .cottage {
   box-shadow: 0 0 4cqh #dce7f780;
 }
 /* Round 14: below the hero. The call scene, client quotes on one navy band, and the night street under the form. */
-.inner.process {
+.inner.call-scene {
   display: block;
   padding-block: clamp(76px, 9vw, 140px) clamp(64px, 8vw, 120px);
 }
@@ -2257,7 +2257,7 @@ html:not(.js) .journey[data-start='4'] .cottage {
   gap: clamp(20px, 2.4vw, 36px);
   margin-top: clamp(40px, 5vw, 72px);
 }
-.process .beats > .beat + .beat {
+.call-scene .beats > .beat + .beat {
   border-top: 0;
   margin-top: 0;
   padding-top: 0;
@@ -2664,7 +2664,7 @@ html:not(.js) .journey[data-start='4'] .cottage {
   }
 }
 @media (max-width: 700px) {
-  .inner.process {
+  .inner.call-scene {
     padding-block: 64px 56px;
   }
   .beat h3 {
