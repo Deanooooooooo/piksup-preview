@@ -2822,3 +2822,295 @@ body:not(.chosen) footer {
     font-size: 16px;
   }
 }
+
+/* /forwarding/ (18.12.2026): carrier guide. Same system as the segment pages and /privacy/: 1px borders, no shadows, blue accent. */
+.beats p a,
+.faq dd a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fw-hero .sub {
+  max-width: 760px;
+}
+.fw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 860px;
+  margin: 0 auto 4px;
+}
+.fw-chips a {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 520;
+  color: var(--ink);
+  background: #fff;
+}
+.fw-chips a:hover {
+  border-color: var(--blue);
+  background: #f5f7ff;
+  color: var(--blue);
+}
+.fw-hero .terms {
+  font-size: 15px;
+  margin-top: 18px;
+}
+.fw-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 760px);
+  justify-content: space-between;
+  gap: 56px;
+  padding: 28px 0 96px;
+}
+.fw-toc {
+  top: 96px;
+}
+.fw-body section {
+  scroll-margin-top: 90px;
+}
+.fw-body > section + section {
+  margin-top: 60px;
+}
+.fw-body h2 {
+  font-size: clamp(28px, 2.5vw, 36px);
+  letter-spacing: -0.05em;
+}
+.fw-body > section > p,
+.fw-body > section > ul > li,
+.fw-body > section > ol > li {
+  font-size: 18px;
+  line-height: 1.53;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.fw-body > section > p {
+  margin-top: 14px;
+}
+.fw-body a:not(.btn):not(.demo-number):not(.fw-chips a) {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fw-list {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 12px;
+  color: var(--gray);
+}
+.fw-list li::marker {
+  color: var(--blue);
+}
+.fw-list strong {
+  color: var(--ink);
+  font-weight: 560;
+}
+.fw-card {
+  margin-top: 18px;
+  padding: 26px 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+.fw-card h3 {
+  font-size: 24px;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+}
+.fw-who {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.fw-rows {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.fw-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  gap: 8px 22px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.fw-what {
+  font-size: 15px;
+  font-weight: 520;
+  line-height: 1.35;
+}
+.fw-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.fw-code b,
+.fw-num {
+  font: 500 15px/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+.fw-code b {
+  background: #f1f5ff;
+  border: 1px solid #d5defb;
+  color: var(--blue);
+}
+.fw-num {
+  font-style: normal;
+  font-size: 13px;
+  border: 1px dashed #b9c0cf;
+  color: var(--gray);
+  background: #fff;
+}
+.fw-check {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px dashed #b9c0cf;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--gray);
+}
+.fw-steps {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.fw-notes {
+  margin: 14px 0 0;
+  padding: 14px 0 0 18px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--gray);
+}
+.fw-src {
+  margin-top: 14px;
+  font-size: 14px;
+}
+.fw-src a {
+  color: var(--gray) !important;
+  text-decoration: underline;
+}
+.fw-src a:hover {
+  color: var(--blue) !important;
+}
+.fw-warn {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fafbfd;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.fw-demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 28px;
+  padding: 22px 26px;
+  border: 1px solid #e1e8fc;
+  border-radius: 18px;
+  background: #f1f5ff;
+}
+.fw-demo div {
+  display: grid;
+  gap: 4px;
+  font-size: 17px;
+}
+.fw-demo span {
+  color: var(--gray);
+  font-size: 15px;
+}
+.fw-demo .demo-number {
+  font-size: clamp(24px, 2.2vw, 30px);
+}
+.fw-off {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.fw-off li {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  gap: 6px 22px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.fw-off li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.fw-off li > span:first-child {
+  font-weight: 520;
+}
+.fw-off b {
+  font: 500 14px/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0;
+  color: var(--blue);
+}
+.fw-faq dl {
+  margin-top: 10px;
+}
+.fw-faq dl > div {
+  display: block;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fw-faq dt {
+  font-size: 19px;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+}
+.fw-faq dd {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--gray);
+}
+@media (max-width: 900px) {
+  .fw-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-bottom: 64px;
+  }
+  .fw-toc {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .fw-chips a {
+    padding: 7px 13px;
+    font-size: 14px;
+  }
+  .fw-card {
+    padding: 22px 18px 20px;
+  }
+  .fw-rows li,
+  .fw-off li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .fw-body > section > p,
+  .fw-body > section > ul > li,
+  .fw-body > section > ol > li {
+    font-size: 17px;
+  }
+  .fw-demo {
+    padding: 18px;
+  }
+}
